@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantar Paneli · Siirt Fıstığı Alım ve Ödeme</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="duzen">
+  <aside class="yan">
+    <div class="marka">
+      <div class="marka-isaret" aria-hidden="true"></div>
+      <div>
+        <div class="marka-ad">Kantar Paneli</div>
+        <div class="marka-alt">Siirt Fıstığı Alım ve Ödeme</div>
+      </div>
+    </div>
+    <nav class="menu" aria-label="Ekranlar">
+      <a href="#ozet" data-ekran="ozet">Gün özeti</a>
+      <a href="#fiyat" data-ekran="fiyat">Günlük fiyat</a>
+      <a href="#uretici" data-ekran="uretici">Üreticiler</a>
+      <a href="#tartim" data-ekran="tartim">Tartım</a>
+      <a href="#teslimat" data-ekran="teslimat">Teslimat ve ödeme</a>
+      <a href="#avans" data-ekran="avans">Avans</a>
+    </nav>
+    <div class="yan-alt">
+      <div class="saat" id="saat"></div>
+      <a class="kucuk-bag" href="/docs" target="_blank" rel="noopener">API belgesi</a>
+    </div>
+  </aside>
+
+  <main class="icerik">
+    <!-- Gün özeti -->
+    <section class="ekran" id="ekran-ozet">
+      <header class="ekran-bas">
+        <h1>Gün özeti</h1>
+        <p class="aciklama">Bugünün fiyatları ve depodaki stok.</p>
+      </header>
+      <div class="izgara iki">
+        <div class="kart">
+          <div class="kart-bas"><h2>Bugünün fiyatları</h2><span class="etiket" id="ozet-tarih"></span></div>
+          <div id="ozet-fiyat"></div>
+        </div>
+        <div class="kart">
+          <div class="kart-bas"><h2>Stok</h2><button class="ikincil kucuk" id="stok-yenile">Yenile</button></div>
+          <div id="ozet-stok"></div>
+        </div>
+      </div>
+      <div class="kart">
+        <h2>Hızlı başlangıç</h2>
+        <ol class="adimlar">
+          <li><a href="#fiyat">Günün fiyatını gir</a>: tartımlar o anda geçerli fiyatla dondurulur.</li>
+          <li><a href="#uretici">Üreticiyi kaydet</a> ya da TC ile bul.</li>
+          <li><a href="#tartim">Tartımı yap</a>: brüt ve dara girilir, net hesaplanır.</li>
+          <li><a href="#teslimat">Sınıf ver ve öde</a>: kesinti ve avans düşülerek ödenecek tutar çıkar.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Günlük fiyat -->
+    <section class="ekran" id="ekran-fiyat" hidden>
+      <header class="ekran-bas">
+        <h1>Günlük fiyat</h1>
+        <p class="aciklama">Kilogram fiyatları, her sınıf için. Aynı gün yeniden girilirse yeni fiyat o andan sonraki tartımlara uygulanır; önceki tartımların fiyatı değişmez.</p>
+      </header>
+      <div class="izgara iki">
+        <form class="kart" id="form-fiyat" autocomplete="off">
+          <h2>Fiyat gir</h2>
+          <label>Tarih<input type="date" name="tarih" required></label>
+          <div class="satir uc">
+            <label>1. sınıf (TL/kg)<input name="BIRINCI" inputmode="decimal" placeholder="400,00"></label>
+            <label>2. sınıf (TL/kg)<input name="IKINCI" inputmode="decimal" placeholder="350,00"></label>
+            <label>3. sınıf (TL/kg)<input name="UCUNCU" inputmode="decimal" placeholder="300,00"></label>
+          </div>
+          <button type="submit">Fiyatı kaydet</button>
+          <div class="sonuc" data-sonuc></div>
+        </form>
+        <div class="kart">
+          <div class="kart-bas"><h2>Seçili günün fiyatı</h2></div>
+          <div id="fiyat-goster"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Üreticiler -->
+    <section class="ekran" id="ekran-uretici" hidden>
+      <header class="ekran-bas">
+        <h1>Üreticiler</h1>
+        <p class="aciklama">Kayıt ve sorgulama. TC kimlik numarası 11 rakamdır.</p>
+      </header>
+      <div class="izgara iki">
+        <form class="kart" id="form-uretici-bul" autocomplete="off">
+          <h2>Üretici bul</h2>
+          <label>TC kimlik no<input name="tc" inputmode="numeric" maxlength="11" placeholder="11 rakam"></label>
+          <button type="submit">Bul</button>
+          <div class="sonuc" data-sonuc></div>
+        </form>
+        <form class="kart" id="form-uretici-kayit" autocomplete="off">
+          <h2>Yeni üretici</h2>
+          <label>TC kimlik no<input name="tc" inputmode="numeric" maxlength="11" placeholder="11 rakam"></label>
+          <label>Ad soyad<input name="ad"></label>
+          <label>Telefon<input name="telefon" inputmode="tel" placeholder="05xx xxx xx xx"></label>
+          <button type="submit">Kaydet</button>
+          <div class="sonuc" data-sonuc></div>
+        </form>
+      </div>
+      <div id="uretici-detay"></div>
+    </section>
+
+    <!-- Tartım -->
+    <section class="ekran" id="ekran-tartim" hidden>
+      <header class="ekran-bas">
+        <h1>Tartım</h1>
+        <p class="aciklama">Net = brüt − dara. Ağırlıklar 0,1 kg hassasiyetle girilir. Birim fiyat tartım anında dondurulur.</p>
+      </header>
+      <div class="izgara iki">
+        <form class="kart" id="form-tartim" autocomplete="off">
+          <h2>Yeni tartım</h2>
+          <label>Üreticinin TC kimlik no<input name="tc" inputmode="numeric" maxlength="11" placeholder="11 rakam"></label>
+          <div class="satir iki">
+            <label>Brüt (kg)<input name="brut" inputmode="decimal" placeholder="13,0"></label>
+            <label>Dara (kg)<input name="dara" inputmode="decimal" placeholder="0,5"></label>
+          </div>
+          <div class="onizleme" id="tartim-onizleme">Net: —</div>
+          <button type="submit">Tartımı kaydet</button>
+          <div class="sonuc" data-sonuc></div>
+        </form>
+        <div id="tartim-sonuc"></div>
+      </div>
+    </section>
+
+    <!-- Teslimat ve ödeme -->
+    <section class="ekran" id="ekran-teslimat" hidden>
+      <header class="ekran-bas">
+        <h1>Teslimat ve ödeme</h1>
+        <p class="aciklama">Sınıf verme, tartım düzeltme ve ödeme. Hangi işlemin hangi durumda yapılabileceğine sistem karar verir; panel yalnızca sonucu gösterir.</p>
+      </header>
+      <form class="kart arama" id="form-teslimat-bul" autocomplete="off">
+        <label>Teslimat no<input name="no" placeholder="T000001"></label>
+        <button type="submit">Getir</button>
+        <div class="sonuc" data-sonuc></div>
+      </form>
+      <div id="teslimat-detay"></div>
+    </section>
+
+    <!-- Avans -->
+    <section class="ekran" id="ekran-avans" hidden>
+      <header class="ekran-bas">
+        <h1>Avans</h1>
+        <p class="aciklama">Avans, sonraki ödemelerden düşülür. Bir üreticinin açık avansı en fazla 50.000,00 TL olabilir.</p>
+      </header>
+      <div class="izgara iki">
+        <form class="kart" id="form-avans" autocomplete="off">
+          <h2>Avans ver</h2>
+          <label>Üreticinin TC kimlik no<input name="tc" inputmode="numeric" maxlength="11" placeholder="11 rakam"></label>
+          <label>Tutar (TL)<input name="tutar" inputmode="decimal" placeholder="1.000,00"></label>
+          <p class="ipucu">Ağ koparsa aynı formu yeniden göndermek güvenlidir: istek kimliği aynı kalır, avans iki kez verilmez.</p>
+          <button type="submit">Avansı ver</button>
+          <div class="sonuc" data-sonuc></div>
+        </form>
+        <div id="avans-sonuc"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+<script src="uygulama.js"></script>
+</body>
+</html>

@@ -43,6 +43,18 @@ Genel kurallar ve puanlama: [../PROJE_DIKKAT_EDILECEKLER.md](../PROJE_DIKKAT_EDI
 | 10 | H13–H14 | Hata kaynağı analizi: şablon + 19 hatalık prova; sözlü savunma hazırlığı ve canlı değişiklik provaları | [docs/19-hata-kaynagi-raporu.md](docs/19-hata-kaynagi-raporu.md) · [docs/20-savunma-hazirligi.md](docs/20-savunma-hazirligi.md) | Gizli testler bekleniyor |
 | 11 | H15 | **SON TESLİM** kontrol listesi, güvenlik/KVKK; görselleştirilmiş rapor (PDF) | [docs/21-son-teslim.md](docs/21-son-teslim.md) · [teslim/](teslim/) | Hazır; eksikler listede |
 
+## Sistemi kullanma: Kantar paneli
+
+Sistemi ekrandan kullanmak için (fiyat, üretici, tartım, sınıf, avans, ödeme, stok):
+
+```powershell
+.venv\Scripts\python.exe arayuz\baslat.py
+```
+
+Tarayıcı kendiliğinden açılır: http://localhost:8000/ (API belgesi: http://localhost:8000/docs).
+
+Panel [`arayuz/`](arayuz/) klasöründedir ve **yalnızca bir sunum katmanıdır**: hiçbir iş kuralı içermez, her işlemi var olan API'ye gönderir, hata kodları dahil sistemin cevabını Türkçe gösterir. Hangi işlemin hangi durumda yapılabileceğine panel değil sistem karar verir (durum makinesi tek yerde kalır). `src/` altındaki ürün koduna, testlere ve arayüz sözleşmesine dokunmaz; ödevin değerlendirme ölçütlerinden biri değildir, canlı gösterim içindir. Ödeme ve avans formları her gönderimde istek kimliği (`istekKimligi`) taşır, bu yüzden aynı formun yeniden gönderilmesi işlemi iki kez yapmaz. Paneli bir agent yazdı; proje sahibi inceledi ve tarayıcıda uçtan uca denedi (2026-12-13).
+
 ## Testleri çalıştırma
 
 Çalışan bir sistem yokken bütün testler atlanır (hoca buna izin veriyor, H9-S26 NOT).
