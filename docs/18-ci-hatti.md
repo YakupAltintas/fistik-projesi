@@ -39,6 +39,9 @@ Bir kapının "var" olması yetmez; kırmızıya dönebildiği gösterilmeli. He
 | Aynı değişiklik, `--onay` ile | Yeşil, onay kayda geçer | **GEÇTİ**: "DEĞİŞTİ ama insan onayladı (…)" |
 | `requirements-test.txt`'ye uydurma paket `fastapii` | Kırmızı | **KALDI**: "doğrulanmamış paket: fastapii" |
 | GitHub Actions ilk koşu (Linux, 2026-12-13) | Yeşil, yerelle aynı sonuç | **YEŞİL**: 6/6 aşama, 159 geçti / 9 atlandı, 19 özet aynı ([koşu](https://github.com/YakupAltintas/fistik-projesi/actions/runs/49123749042)) |
+| **GitHub PR denemesi** ([#1](https://github.com/YakupAltintas/fistik-projesi/pull/1), 2026-12-13): `test_odeme.py`'ye onaysız satır | İki kapı da kırmızı | **İKİSİ DE KALDI** ([koşu](https://github.com/YakupAltintas/fistik-projesi/actions/runs/49124559313)): `hat` aşama 5 "Test dosyası değişti", `test-dosyasi-kapisi` "insan onayı (etiket) yok" |
+| Aynı PR'a yalnızca `test-degisikligi-onaylandi` etiketi | Etiket kapısı yeşil, özet kapısı kırmızı kalmalı | **Katmanlı savunma çalıştı** ([koşu](https://github.com/YakupAltintas/fistik-projesi/actions/runs/49124662890)): `test-dosyasi-kapisi` GEÇTİ, `hat` KALDI. Etiket tek başına yetmiyor |
+| Etiket + inceleyenin özetleri yenilemesi | İkisi de yeşil | **İKİSİ DE GEÇTİ** ([koşu](https://github.com/YakupAltintas/fistik-projesi/actions/runs/49124679771)). PR birleştirilmeden kapatıldı, dal silindi |
 | Saat kancası bozuk (mutant #61) | Kırmızı (eskiden sessizce atlanıyordu) | **ÖLDÜ** (H11 ikinci mutasyon koşusu) |
 
 ## 3. Neden mutasyon skoru bir eşik kapısı değil?
@@ -73,3 +76,5 @@ Bir kapının "var" olması yetmez; kırmızıya dönebildiği gösterilmeli. He
 Depo açılırken 19 metin dosyasında Windows satır sonu (CRLF) bulundu; bunların 6'sı özetli test dosyasıydı (`conftest.py`, `kurulum.py`, `test_fiyat.py`, `test_sozlesme_hatalari.py`, `test_teslimat.py`, `requirements-test.txt`). Nedeni: Windows'ta Python'un metin kipinde yazması. Linux'taki CI bu dosyaları LF ile alacağı için test dosyası kapısı **haksız yere** kırmızı olacaktı.
 
 Yapılan: bütün metin dosyaları LF'ye çevrildi (bayt bayt denetlendi: tek fark `\r`), `.gitattributes` ile `eol=lf` sabitlendi, 6 özet yenilendi. **Hiçbir testin içeriği değişmedi.** Bu, kapının bir insan kararıyla güncellendiği bir durumdur ve burada kayda geçirilmiştir.
+
+**PR denemesinin bulduğu açık (düzeltildi):** `pull_request` olayı varsayılan olarak etiket eklenmesini dinlemiyor. İnceleyen etiketi koysa bile `test-dosyasi-kapisi` yeniden koşmayacak ve kırmızı kalacaktı. İş akışına `types: [opened, synchronize, reopened, labeled, unlabeled]` eklendi (commit 9bc8a12); yukarıdaki ikinci satır bu düzeltmenin çalıştığını gösteriyor.
