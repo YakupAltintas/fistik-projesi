@@ -53,7 +53,7 @@ Sistemi ekrandan kullanmak için (fiyat, üretici, tartım, sınıf, avans, öde
 
 Tarayıcı kendiliğinden açılır: http://localhost:8000/ (API belgesi: http://localhost:8000/docs).
 
-Panel [`arayuz/`](arayuz/) klasöründedir ve **yalnızca bir sunum katmanıdır**: hiçbir iş kuralı içermez, her işlemi var olan API'ye gönderir, hata kodları dahil sistemin cevabını Türkçe gösterir. Hangi işlemin hangi durumda yapılabileceğine panel değil sistem karar verir (durum makinesi tek yerde kalır). `src/` altındaki ürün koduna, testlere ve arayüz sözleşmesine dokunmaz; ödevin değerlendirme ölçütlerinden biri değildir, canlı gösterim içindir. Ödeme ve avans formları her gönderimde istek kimliği (`istekKimligi`) taşır, bu yüzden aynı formun yeniden gönderilmesi işlemi iki kez yapmaz. Paneli bir agent yazdı; proje sahibi inceledi ve tarayıcıda uçtan uca denedi (2026-12-13).
+Panel [`arayuz/`](arayuz/) klasöründedir ve **yalnızca bir sunum katmanıdır**: hiçbir iş kuralı içermez, her işlemi var olan API'ye gönderir, hata kodları dahil sistemin cevabını Türkçe gösterir. Hangi işlemin hangi durumda yapılabileceğine panel değil sistem karar verir (durum makinesi tek yerde kalır). `src/` altındaki ürün koduna, testlere ve arayüz sözleşmesine dokunmaz; ödevin değerlendirme ölçütlerinden biri değildir, canlı gösterim içindir. Ödeme ve avans formları her gönderimde istek kimliği (`istekKimligi`) taşır, bu yüzden aynı formun yeniden gönderilmesi işlemi iki kez yapmaz. Paneli bir agent yazdı ve tarayıcıda uçtan uca denedi (2026-12-13); proje sahibinin incelemesi bekleniyor.
 
 ## Testleri çalıştırma
 
