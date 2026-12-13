@@ -1,0 +1,9 @@
+# Test paketi, spesifikasyon ve karar kayıtları doğrulayıcının (insanın) sorumluluğundadır.
+# Sahip: YakupAltintas. Dal korumasında
+# "Require review from Code Owners" açık olmalı.
+/tests/kabul/                 @YakupAltintas
+/tests/kabul_ozetleri.sha256  @YakupAltintas
+/pytest.ini                   @YakupAltintas
+/requirements-test.txt        @YakupAltintas
+/docs/                        @YakupAltintas
+/scripts/dogrulanmis_paketler.txt @YakupAltintas

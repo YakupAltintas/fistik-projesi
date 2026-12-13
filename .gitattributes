@@ -1,0 +1,6 @@
+# Satır sonları her yerde LF: test dosyası kapısı SHA-256 özetine bakar; Windows (CRLF)
+# ile Linux CI arasındaki fark kapıyı yanlışlıkla kırmızı yapmasın.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.pptx binary
