@@ -31,7 +31,7 @@ Destek belgeleri: geliştirme günlüğü [16](16-gelistirme-gunlugu.md), deği�
 1. **ADR-002 kişisel gerekçe:** neden Python + FastAPI, kendi cümlelerimle (hoca uydurulmuş gerekçeye karşı uyarıyor).
 2. **Hocaya yazılı sorular:** arayüz sözleşmesi; tek kişilik çalışma onayı; test kancalarının (`/_test/sifirla`, `/_test/saat`) gizli testlerde nasıl karşılanacağı; düzeltmeyi yapan kişinin kimliği (B-G6).
 3. **Müşteri cevapları** gelince: 9 atlanan testi aç, ADR-005'i kabul et ya da değiştir.
-4. **GitHub deposu:** projeyi GitHub'a yükle; `.github/CODEOWNERS` içindeki `KULLANICI_ADI` yerine kendi adını yaz; dal korumasında "Require review from Code Owners" ve `dogrulama` iş akışını zorunlu yap; `test-degisikligi-onaylandi` etiketini oluştur.
+4. ~~GitHub deposu~~ **Yapıldı (2026-12-13):** [YakupAltintas/fistik-projesi](https://github.com/YakupAltintas/fistik-projesi), herkese açık; CODEOWNERS dolduruldu, `test-degisikligi-onaylandi` etiketi oluşturuldu, ilk CI koşusu yeşil. Kalan: dal koruması (tek kişilik çalışmada kendi PR'ını onaylayamadığın için "review" değil, yalnızca "status check" zorunlu tutulmalı).
 5. **Değişiklik talebi** (H11'de dağıtılan belge): [17](17-degisiklik-talebi.md) §3 kontrol listesi.
 6. **Gizli testler açılınca** (H13): [19](19-hata-kaynagi-raporu.md) §1.1'i doldur; açılan teste özel kod yazma.
 7. Bütün belgeleri baştan sona bir kez oku; savunmada her şeyi ben açıklayacağım ([20](20-savunma-hazirligi.md)).

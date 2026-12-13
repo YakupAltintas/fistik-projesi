@@ -38,6 +38,7 @@ Bir kapının "var" olması yetmez; kırmızıya dönebildiği gösterilmeli. He
 | `test_odeme.py`'ye satır eklendi (agent'ın beklenen değeri değiştirmesi gibi), onaysız | Kırmızı | **KALDI**: "Test dosyası değişti: tests/kabul/test_odeme.py. İnsan onayı gerekli" |
 | Aynı değişiklik, `--onay` ile | Yeşil, onay kayda geçer | **GEÇTİ**: "DEĞİŞTİ ama insan onayladı (…)" |
 | `requirements-test.txt`'ye uydurma paket `fastapii` | Kırmızı | **KALDI**: "doğrulanmamış paket: fastapii" |
+| GitHub Actions ilk koşu (Linux, 2026-12-13) | Yeşil, yerelle aynı sonuç | **YEŞİL**: 6/6 aşama, 159 geçti / 9 atlandı, 19 özet aynı ([koşu](https://github.com/YakupAltintas/fistik-projesi/actions/runs/49123749042)) |
 | Saat kancası bozuk (mutant #61) | Kırmızı (eskiden sessizce atlanıyordu) | **ÖLDÜ** (H11 ikinci mutasyon koşusu) |
 
 ## 3. Neden mutasyon skoru bir eşik kapısı değil?
