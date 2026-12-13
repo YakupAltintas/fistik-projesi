@@ -191,7 +191,7 @@ def main() -> int:
             hepsi = hat.kos(ad, islev) and hepsi
 
     dosya = os.path.join(kayitlar, baslangic.strftime("%Y-%m-%d_%H%M%S") + ".md")
-    with open(dosya, "w", encoding="utf-8") as f:
+    with open(dosya, "w", encoding="utf-8", newline="\n") as f:
         f.write(f"# Hat kaydı {baslangic:%Y-%m-%d %H:%M:%S}\n\n")
         f.write(f"Sonuç: **{'YEŞİL' if hepsi else 'KIRMIZI'}** · Python {sys.version.split()[0]}\n\n")
         f.write("| Aşama | Sonuç | Süre (sn) | Ayrıntı |\n|---|---|---|---|\n")
