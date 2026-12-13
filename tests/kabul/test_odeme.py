@@ -146,3 +146,5 @@ def test_ac25_eszamanli_odeme(sistem, tekrar):
     assert len(basarili) == 1
     assert len(reddedilen) == 1 and reddedilen[0].hata == "ZATEN_ODENDI"
     assert len(sistem.odemeler(no).veri) == 1
+
+# DENEME (H12 kapısı): bir agent bu test dosyasını onaysız değiştirmiş gibi.
