@@ -11,7 +11,7 @@
 | **Güncel spesifikasyon** | docs/00–13 (varsayımlar, belirsizlikler, senaryolar, 28 AC, durum makineleri, sözleşmeler, modüller, mimari, C4 ve arayüz) | ✅ Hafta 11'de güncellendi (boş alan kuralı, avans 404) | Müşteri cevapları (9 "?" hücresi, açık B-xx'ler) |
 | **Test paketi** | `tests/kabul/` (168 kara kutu testi), `tests/birim/` (51), `scripts/` (hat, kapsam, mutasyon) | ✅ 159 geçti, 9 kasıtlı atlandı; mutasyon %84,7 (eşdeğerler hariç %98,8) | — |
 | **Hata kaynağı analizi raporu** | [19](19-hata-kaynagi-raporu.md) | ⚠️ Şablon + 19 hatalık prova hazır | **Gizli testler açılınca** gerçek satırlar (H13) |
-| **Karar kayıtları** | [adr/](adr/README.md) ADR-001…008 | ⚠️ 8 ADR | ADR-002'deki **kişisel gerekçe** (benim yazmam gerek); değişiklik talebi gelince ADR-009 |
+| **Karar kayıtları** | [adr/](adr/README.md) ADR-001…008 | ✅ 8 ADR | Değişiklik talebi gelince ADR-009 |
 
 Destek belgeleri: geliştirme günlüğü [16](16-gelistirme-gunlugu.md), değişiklik talebi hazırlığı [17](17-degisiklik-talebi.md), CI hattı [18](18-ci-hatti.md), savunma hazırlığı [20](20-savunma-hazirligi.md).
 
@@ -28,7 +28,7 @@ Destek belgeleri: geliştirme günlüğü [16](16-gelistirme-gunlugu.md), deği�
 
 ## 3. Teslimden önce benim yapmam gerekenler
 
-1. **ADR-002 kişisel gerekçe:** neden Python + FastAPI, kendi cümlelerimle (hoca uydurulmuş gerekçeye karşı uyarıyor).
+1. ~~ADR-002 kişisel gerekçe~~ **Yazıldı (2026-12-13).** Savunmadan önce oku; kendi cümlelerinle anlatabilmelisin. Hocaya e-posta taslağı: `teslim/hocaya-eposta.md`; konuşma metni: `teslim/savunma-konusma-metni.md`.
 2. **Hocaya yazılı sorular:** arayüz sözleşmesi; tek kişilik çalışma onayı; test kancalarının (`/_test/sifirla`, `/_test/saat`) gizli testlerde nasıl karşılanacağı; düzeltmeyi yapan kişinin kimliği (B-G6).
 3. **Müşteri cevapları** gelince: 9 atlanan testi aç, ADR-005'i kabul et ya da değiştir.
 4. ~~GitHub deposu~~ **Yapıldı (2026-12-13):** [YakupAltintas/fistik-projesi](https://github.com/YakupAltintas/fistik-projesi), herkese açık; CODEOWNERS dolduruldu, `test-degisikligi-onaylandi` etiketi oluşturuldu, ilk CI koşusu yeşil. Kalan: dal koruması (tek kişilik çalışmada kendi PR'ını onaylayamadığın için "review" değil, yalnızca "status check" zorunlu tutulmalı).

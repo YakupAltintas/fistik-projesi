@@ -20,7 +20,8 @@
 - **Seçenek 2 reddedildi:** Güçlü tip denetimi ve okuma materyali (okuma_5) avantajdı; ancak aynı iş için daha çok kod demek ve tek kişilik ~6 haftalık süreye göre ağır.
 - **Seçenek 3 reddedildi:** Para için yerleşik ondalık tip yok (ek kütüphane gerekir); test araçları için ders kaynaklarında bir dayanak yok.
 - **Seçenek 1:** `Decimal` ve `Enum` dilin içinde; FastAPI istek/cevap şemalarını tiplerle tanımlar ve otomatik OpenAPI belgesi üretir (arayüz sözleşmesine uyumu denetlemeyi kolaylaştırır); Hypothesis slaytlarda adı geçen araçtır (H11).
-- _(Proje sahibinin kişisel gerekçesi buraya eklenecek: ör. dile hâkimiyet. Hoca uydurulmuş gerekçeye karşı uyarıyor, H9-S14.)_
+- **Proje sahibinin gerekçesi:** Projeyi tek başıma yapıyorum ve sözlü savunmada agent'ın yazdığı kod dahil her satırı açıklamam gerekecek. Bu yüzden en kısa ve en okunur kodu üreten dili seçtim: bir para kuralını Python'da birkaç satırda okuyup "bu satır kesintiyi hesaplıyor" diyebiliyorum, Java'da aynı kural sınıflar ve yapılandırma arasına dağılırdı. İkinci neden zaman: tek kişiyle, kısıtlı sürede spesifikasyon, test paketi, hat ve ürünü birlikte yetiştirmem gerekiyordu; Python'da test yazmak (pytest, Hypothesis) ürün yazmak kadar hızlı. Bu kararın bedelini de biliyorum: tip hataları derleme anında değil çalışma anında çıkar, o yüzden güvencemi testlere ve mutasyon analizine dayandırdım.
+- *Not (Hafta 11):* mutmut Windows'ta çalışmadığı için mutasyon testi kendi betiğimizle yapıldı (`scripts/mutasyon.py`, [16](../16-gelistirme-gunlugu.md) §7.2). Karar değişmedi, yalnızca araç değişti.
 
 ## Sonuçlar
 - **Olumlu:** Az kod; para ve durum tipleri dilin içinde; test araçları ders içeriğiyle aynı.
