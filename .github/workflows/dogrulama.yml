@@ -6,6 +6,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    # labeled/unlabeled: inceleyen etiketi koyunca ya da kaldırınca kapı yeniden koşsun
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   schedule:
     - cron: "0 1 * * *"   # her gece 04:00 (Türkiye): mutasyon dahil
   workflow_dispatch:
