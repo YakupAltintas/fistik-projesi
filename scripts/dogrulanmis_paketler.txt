@@ -1,0 +1,15 @@
+# Doğrulanmış paketler (Hafta 15: slopsquatting / bağımlılık denetimi)
+#
+# Hat (scripts/hat.py, aşama 6), requirements*.txt içinde bu listede OLMAYAN bir paket
+# görürse KIRMIZI olur. Yeni paket eklemek bir İNSAN ONAY NOKTASIDIR: paket PyPI'da
+# gerçekten var mı, yayımcısı kim, ne zamandan beri var, adı bilinen bir paketin
+# yazım hatası mı? Denetledikten sonra buraya eklenir.
+#
+# ad          sürüm (2026-12-08 kurulu)   neden gerekli                      denetim (PyPI sayfası, yayımcı)
+fastapi       0.165.2   # HTTP katmanı (ADR-002)                  PyPI, tiangolo; yaygın, uzun süredir bakımda
+uvicorn       0.56.0    # ASGI sunucusu                           PyPI, encode; yaygın, uzun süredir bakımda
+pydantic      2.14.4    # FastAPI'nin bağımlılığı                 PyPI, pydantic; yaygın, uzun süredir bakımda
+pytest        9.2.0     # test çalıştırıcı                        PyPI, pytest-dev; yaygın, uzun süredir bakımda
+hypothesis    6.170.32  # özellik tabanlı testler (INV-xx)        PyPI, HypothesisWorks; yaygın, uzun süredir bakımda
+httpx         0.29.0    # kara kutu sürücüsü (surucu.py)          PyPI, encode; yaygın, uzun süredir bakımda
+coverage      7.18.0    # kapsam ölçümü (H11)                     PyPI, nedbat; yaygın, uzun süredir bakımda

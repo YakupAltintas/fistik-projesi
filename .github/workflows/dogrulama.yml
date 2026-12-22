@@ -1,0 +1,62 @@
+# Hafta 12 — Doğrulama hattı. Yerel karşılığı: python scripts/hat.py
+# Aşamalar ve kapılar scripts/hat.py içinde; burada yalnızca NE ZAMAN koşacağı tanımlı.
+name: dogrulama
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # labeled/unlabeled: inceleyen etiketi koyunca ya da kaldırınca kapı yeniden koşsun
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  schedule:
+    - cron: "0 1 * * *"   # her gece 04:00 (Türkiye): mutasyon dahil
+  workflow_dispatch:
+
+jobs:
+  hat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bağımlılıkları kur
+        run: pip install -r requirements.txt -r requirements-test.txt
+      - name: Hat (derleme → birim → kabul → atlama kapısı → test dosyası kapısı → bağımlılık)
+        if: github.event_name != 'schedule'
+        run: python scripts/hat.py
+      - name: Gece hattı (+ mutasyon, yalnızca rapor)
+        if: github.event_name == 'schedule'
+        timeout-minutes: 120
+        run: python scripts/hat.py --gece
+      - name: Hat kaydını sakla (sürecin kanıtı)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hat-kaydi-${{ github.run_number }}
+          path: hat_kayitlari/
+
+  # H12-S25: "Agent bir test dosyasını değiştirdiyse, bir insan onaylamadan birleştirilmesin."
+  # Bu iş, PR test dosyalarına dokunuyorsa ve PR'da 'test-degisikligi-onaylandi' etiketi
+  # yoksa KIRMIZI olur. Etiketi yalnızca inceleyen insan koyar. CODEOWNERS + dal koruması
+  # ("Require review from Code Owners") ikinci katmandır.
+  test-dosyasi-kapisi:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test dosyaları değişti mi?
+        env:
+          ETIKETLER: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          TABAN: ${{ github.event.pull_request.base.sha }}
+        run: |
+          DEGISEN=$(git diff --name-only "$TABAN"...HEAD -- tests/kabul pytest.ini requirements-test.txt tests/kabul_ozetleri.sha256 scripts/kabul_kos.py)
+          if [ -z "$DEGISEN" ]; then echo "Test dosyasına dokunulmadı."; exit 0; fi
+          echo "Değişen test dosyaları:"; echo "$DEGISEN"
+          case ",$ETIKETLER," in
+            *,test-degisikligi-onaylandi,*) echo "İnsan onayı var (etiket)."; exit 0 ;;
+            *) echo "::error::Test dosyası değişti; insan onayı (etiket 'test-degisikligi-onaylandi') yok."; exit 1 ;;
+          esac

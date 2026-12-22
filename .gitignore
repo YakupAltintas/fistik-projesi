@@ -1,0 +1,14 @@
+# Veritabanı dosyası kişisel veri içerir (ADR-003, KVKK)
+fistik.db
+fistik.db-wal
+fistik.db-shm
+*.db
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+hat_kayitlari/*.xml
+.coverage
+htmlcov/
+venv/
+.venv/

@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e7e0; font-family: "Segoe UI", Arial, sans-serif; color: #1f231b; font-size: 13.5px; }
+.arac { display: flex; justify-content: center; gap: 8px; padding: 14px; }
+.arac button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: 1px solid #557a26; background: #557a26; color: #fff; cursor: pointer; }
+.arac button.ikincil { background: #fff; color: #405d1b; border-color: #cfcbbf; }
+.belge { background: #fff; width: 210mm; min-height: 280mm; margin: 0 auto 30px; padding: 16mm 16mm; box-shadow: 0 4px 20px rgba(0,0,0,.12); }
+.ust { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1f231b; padding-bottom: 12px; margin-bottom: 18px; }
+.kurum { font-size: 18px; font-weight: 700; }
+.kurum-alt { color: #686b60; }
+.sag { text-align: right; }
+.sag h1 { margin: 0 0 4px; font-size: 20px; }
+section { margin-bottom: 18px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: #686b60; margin: 0 0 6px; border-bottom: 1px solid #e3e0d6; padding-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 5px 4px; text-align: left; }
+.liste th { font-size: 11.5px; text-transform: uppercase; color: #686b60; border-bottom: 1px solid #cfcbbf; }
+.liste td { border-bottom: 1px solid #efede6; }
+.s { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bilgi td:first-child { color: #686b60; width: 45%; }
+tr.ara td { border-top: 1px solid #cfcbbf; font-weight: 600; }
+tr.toplam td { border-top: 2px solid #1f231b; font-weight: 700; font-size: 15px; }
+.not { color: #686b60; font-size: 12px; }
+.imza { display: flex; justify-content: space-between; margin-top: 48px; gap: 40px; }
+.imza > div { flex: 1; border-top: 1px solid #1f231b; padding-top: 6px; color: #686b60; font-size: 12px; }
+.imza span { color: #1f231b; font-size: 13.5px; }
+@media print {
+  body { background: #fff; }
+  .arac { display: none; }
+  .belge { box-shadow: none; margin: 0; width: auto; min-height: 0; padding: 0; }
+  @page { size: A4; margin: 14mm; }
+}

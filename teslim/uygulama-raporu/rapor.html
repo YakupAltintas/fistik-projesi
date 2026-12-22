@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Siirt Fıstığı Alım ve Ödeme Sistemi — Uygulamayı Anlama Raporu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap">
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root { --koyu:#1E2A17; --yesil:#4F7A1F; --acik:#F5F3EA; --acik2:#E8ECDC; --kiremit:#B4532A; --metin:#2F3628; --soluk:#5E6653; --cizgi:#D9DFC8; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'Inter', Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: var(--metin); }
+  h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: var(--koyu); margin: 0; line-height: 1.2; }
+  h2 { font-size: 19pt; margin: 0 0 4mm; padding-top: 1mm; }
+  h2 .no { color: var(--yesil); margin-right: 6px; }
+  h3 { font-size: 12.5pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 3mm; }
+  .bolum { break-before: page; }
+  @page yatay { size: A4 landscape; margin: 13mm 14mm 11mm 14mm; }
+  .yatay { page: yatay; }
+  .ozet { font-size: 11.5pt; color: var(--koyu); border-left: 4px solid var(--yesil); padding: 1mm 0 1mm 4mm; margin-bottom: 5mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  th { text-align: left; color: var(--yesil); font-weight: 600; border-bottom: 1.5px solid var(--koyu); padding: 1.5mm 2.5mm; font-size: 9pt; }
+  td { border-bottom: 1px solid var(--cizgi); padding: 1.5mm 2.5mm; vertical-align: top; }
+  td.k { font-weight: 600; color: var(--koyu); white-space: nowrap; }
+  td.s { color: var(--soluk); font-size: 8.5pt; white-space: nowrap; }
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure svg, figure img { display: block; width: 100%; height: auto; }
+  figure img { border: 1px solid #C9D0B5; border-radius: 6px; }
+  figcaption { font-size: 8.5pt; color: var(--soluk); margin-top: 2mm; }
+  .kutu { background: var(--acik); border: 1px solid var(--cizgi); border-radius: 8px; padding: 3mm 4mm; margin: 2.5mm 0 3mm; break-inside: avoid; }
+  .kutu.koyu { background: var(--koyu); border-color: var(--koyu); color: #E3EAD6; }
+  .kutu.koyu b { color: #A8C97A; }
+  .kutu.uyari { border-left: 5px solid var(--kiremit); }
+  .kutu .baslik { font-weight: 700; color: var(--yesil); font-size: 9.5pt; margin-bottom: 1.5mm; }
+  .kutu.uyari .baslik { color: var(--kiremit); }
+  .kutu p:last-child { margin-bottom: 0; }
+  .izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 3mm 0 5mm; break-inside: avoid; }
+  .sayi { background: var(--acik); border: 1px solid var(--cizgi); border-radius: 8px; padding: 3.5mm 4mm; }
+  .sayi .b { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 22pt; font-weight: 700; color: var(--koyu); line-height: 1.1; }
+  .sayi .a { font-size: 8.8pt; color: var(--soluk); margin-top: 1mm; }
+  ol, ul { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  code { font-family: Consolas, 'Courier New', monospace; font-size: 9pt; background: var(--acik2); padding: 0 3px; border-radius: 3px; }
+  .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  /* kapak */
+  .kapak { height: 259mm; background: var(--koyu); color: var(--acik); border-radius: 10px; padding: 32mm 16mm 0; position: relative; overflow: hidden; }
+  .kapak .ust { position: relative; color: #A8C97A; font-weight: 600; font-size: 11pt; letter-spacing: .03em; }
+  .kapak h1 { color: var(--acik); font-size: 32pt; margin: 6mm 0 8mm; width: 125mm; position: relative; }
+  .kapak .alt { font-size: 13pt; color: #E3EAD6; width: 120mm; line-height: 1.4; position: relative; }
+  .kapak .daire1 { position: absolute; width: 150mm; height: 150mm; border-radius: 50%; background: #26351C; right: -55mm; top: -40mm; }
+  .kapak .daire2 { position: absolute; width: 80mm; height: 80mm; border-radius: 50%; background: var(--yesil); right: -15mm; bottom: -20mm; }
+  .kapak .icerik { position: absolute; left: 16mm; bottom: 28mm; font-size: 10pt; color: #C9D6B4; line-height: 1.8; }
+  .kapak .icerik b { color: var(--acik); }
+  .sik td, .sik th { padding-top: 0.9mm; padding-bottom: 0.9mm; } .sik h3 { margin-top: 3.5mm; } .sik .kutu { padding: 2.2mm 4mm; margin: 1.5mm 0 2mm; }
+  .bilgi { font-size: 9pt; color: var(--soluk); }
+</style>
+</head>
+<body>
+
+<!-- KAPAK -->
+<section class="kapak">
+  <div class="daire1"></div><div class="daire2"></div>
+  <div class="ust">BMH405 Yazılım Mühendisliği · Dönem projesi · Aralık 2026</div>
+  <h1>Siirt Fıstığı Alım ve Üretici Ödeme Sistemi</h1>
+  <div class="alt">Uygulamayı anlama raporu: sistem ne yapar, nasıl kuruldu, neden böyle kuruldu ve çalıştığını nasıl biliyoruz</div>
+  <div class="alt" style="margin-top:14mm;font-weight:600;color:#F5F3EA">Yakup Altintaş · 230304104</div>
+  <div class="icerik">
+    <b>İçindekiler</b><br>
+    1 · Sistem bir bakışta &nbsp; 2 · Para ve stok hesabı &nbsp; 3 · Kurallar<br>
+    4 · Durum makinesi &nbsp; 5 · Süreç modeli &nbsp; 6 · Mimari<br>
+    7 · Teknolojiler &nbsp; 8 · Otomasyon ekranları<br>
+    9 · Önemli kararlar &nbsp; 10 · Doğrulama<br>
+    11 · Hatalar ve bilinen açıklar &nbsp; 12 · Savunma<br>
+    13 · Canlı gösterim &nbsp; 14 · Sözlük
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="bolum">
+<h2><span class="no">1</span>Sistem bir bakışta</h2>
+<p class="ozet">Bir kooperatif üreticiden Siirt fıstığı alıyor: ürünü tartıyor, kalite sınıfı veriyor, o günün fiyatıyla değerini hesaplıyor, kesintiyi ve avansı düşerek ödüyor. Sınıfı verilen ürün depoya giriyor ve kayıtlı alıcılara satılıyor. Sistem para hesapladığı için en pahalı hata yanlış ödeme ya da aynı teslimatı iki kez ödemektir. Bütün önemli kararlar bu riske göre verildi.</p>
+
+<figure>
+<svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-label="Alımdan satışa akış: kayıt, fiyat, tartım, sınıf; sonra para yolu ve ürün yolu">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker></defs>
+<rect x="1.0" y="6" width="154" height="64" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="12.0" y="27" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">1 · Üretici kaydı</text><text x="12.0" y="44" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">TC, ad, telefon</text><text x="12.0" y="58" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">aynı TC iki kez olmaz</text><rect x="175.5" y="6" width="154" height="64" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="186.5" y="27" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">2 · Günlük fiyat</text><text x="186.5" y="44" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">yönetici, üç sınıf için</text><text x="186.5" y="58" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">her gün girer</text><path d="M157.5,38 H172.5" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><rect x="350.0" y="6" width="154" height="64" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="361.0" y="27" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">3 · Tartım</text><text x="361.0" y="44" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">brüt − dara = net kg</text><text x="361.0" y="58" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">o anın fiyatı dondurulur</text><path d="M332.0,38 H347.0" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><rect x="524.5" y="6" width="154" height="64" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="535.5" y="27" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">4 · Kalite sınıfı</text><text x="535.5" y="44" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">1., 2., 3. sınıf ya da RET</text><text x="535.5" y="58" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">RET: stok yok, ödeme yok</text><path d="M506.5,38 H521.5" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><path d="M601,72 V96 H12 V227" fill="none" stroke="#1E2A17" stroke-width="1.8"/><path d="M12,147 H108" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><text x="20" y="141" font-size="9.5" font-weight="700" fill="#4F7A1F" text-anchor="start">PARA YOLU</text><rect x="112" y="116" width="174" height="62" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="123" y="137" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">5 · Değer</text><text x="123" y="154" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">net kg × sınıf fiyatı</text><text x="123" y="168" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">kuruşa yuvarlanır</text><rect x="306" y="116" width="174" height="62" rx="8" fill="#1E2A17" stroke="#1E2A17" stroke-width="2"/><text x="317" y="137" font-size="12" font-weight="700" fill="#F5F3EA" text-anchor="start">6 · Ödeme</text><text x="317" y="154" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">değer − %2 kesinti − avans</text><text x="317" y="168" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">bir teslimat tek kez ödenir</text><path d="M288,147 H303" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><rect x="500" y="116" width="174" height="62" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="511" y="137" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Makbuz</text><text x="511" y="154" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">üreticiye verilir</text><text x="511" y="168" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">hesabın dökümü yazar</text><path d="M482,147 H497" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><path d="M12,227 H108" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><text x="20" y="221" font-size="9.5" font-weight="700" fill="#B4532A" text-anchor="start">ÜRÜN YOLU</text><rect x="112" y="196" width="174" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="123" y="217" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Depo</text><text x="123" y="234" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">sınıf verilince girer</text><text x="123" y="248" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">sınıf bazında kg</text><rect x="306" y="196" width="174" height="62" rx="8" fill="#1E2A17" stroke="#1E2A17" stroke-width="2"/><text x="317" y="217" font-size="12" font-weight="700" fill="#F5F3EA" text-anchor="start">7 · Satış</text><text x="317" y="234" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">kg × pazarlık fiyatı</text><text x="317" y="248" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">stoktan fazlası satılamaz</text><path d="M288,227 H303" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/><rect x="500" y="196" width="174" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="511" y="217" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Alıcı</text><text x="511" y="234" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">bir kez kaydedilir</text><text x="511" y="248" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">sonra listeden seçilir</text><path d="M482,227 H497" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ak)"/>
+</svg>
+<figcaption>Şekil 1 · Fıstığın yolculuğu. Sınıf verilince iki yol başlar: para üreticiye, ürün depodan alıcıya gider. İkisi birbirini beklemez. Avans üreticiye önceden verilen borçtur, sonraki ödemelerden kendiliğinden düşülür.</figcaption>
+</figure>
+
+<h3>Kimler kullanıyor?</h3>
+<table>
+<tr><th>Rol</th><th>Ne yapar</th><th>Ne yapamaz</th></tr>
+<tr><td class="k">Kantar görevlisi</td><td>Üretici kaydı, tartım, kalite sınıfı, gerekçeli tartım düzeltmesi, tartım fişi</td><td>Ödeme, avans, satış, fiyat girişi</td></tr>
+<tr><td class="k">Muhasebe</td><td>Ödeme, avans, makbuz, depodan satış, alıcı kaydı, raporlar</td><td>Tartım, fiyat girişi; TC numarası maskeli görünür</td></tr>
+<tr><td class="k">Yönetici</td><td>Hepsi, artı günlük fiyat, kullanıcı yönetimi, işlem günlüğü</td><td>—</td></tr>
+</table>
+<p>Üretici ve alıcı sistemi kendileri kullanmaz. Üreticiye tartım fişi ve makbuz verilir; alıcının bilgisini muhasebe girer. Problem tanımı belgesi elimizde olmadığı için kurallar <code>docs/00</code> dosyasında <b>çalışma varsayımı</b> (V-xx) olarak yazıldı. Müşteri cevap verene kadar bunlar geçerli sayılır.</p>
+</section>
+
+<!-- 2 -->
+<section class="bolum">
+<h2><span class="no">2</span>Para ve stok hesabı: birer örnekle</h2>
+<p class="ozet">12,5 kg 1. sınıf fıstık, fiyat 400,00 TL, üreticinin açık avansı 1.000,00 TL ise üreticiye 3.900,00 TL ödenir. Bütün para kuralı bu beş adımdadır.</p>
+<figure>
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <line x1="20" y1="250" x2="670" y2="250" stroke="#1E2A17" stroke-width="1.5"/>
+  <!-- ölçek: 5000 TL = 200 px -->
+  <rect x="40" y="50" width="90" height="200" rx="3" fill="#4F7A1F"/>
+  <text x="85" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2A17">5.000,00</text>
+  <line x1="130" y1="50" x2="170" y2="50" stroke="#9AA38C" stroke-dasharray="4 3"/>
+  <rect x="170" y="50" width="90" height="4" fill="#B4532A"/>
+  <text x="215" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#B4532A">− 100,00</text>
+  <line x1="260" y1="54" x2="300" y2="54" stroke="#9AA38C" stroke-dasharray="4 3"/>
+  <rect x="300" y="54" width="90" height="196" rx="3" fill="#4F7A1F"/>
+  <text x="345" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2A17">4.900,00</text>
+  <line x1="390" y1="54" x2="430" y2="54" stroke="#9AA38C" stroke-dasharray="4 3"/>
+  <rect x="430" y="54" width="90" height="40" fill="#B4532A"/>
+  <text x="475" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#B4532A">− 1.000,00</text>
+  <line x1="520" y1="94" x2="560" y2="94" stroke="#9AA38C" stroke-dasharray="4 3"/>
+  <rect x="560" y="94" width="90" height="156" rx="3" fill="#1E2A17"/>
+  <text x="605" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2A17">3.900,00</text>
+  <text x="85" y="270" text-anchor="middle" font-size="11.5" fill="#2F3628">Değer</text><text x="85" y="286" text-anchor="middle" font-size="10" fill="#5E6653">12,5 × 400,00</text>
+  <text x="215" y="270" text-anchor="middle" font-size="11.5" fill="#2F3628">Kesinti</text><text x="215" y="286" text-anchor="middle" font-size="10" fill="#5E6653">değerin %2’si</text>
+  <text x="345" y="270" text-anchor="middle" font-size="11.5" fill="#2F3628">Hak ediş</text><text x="345" y="286" text-anchor="middle" font-size="10" fill="#5E6653">değer − kesinti</text>
+  <text x="475" y="270" text-anchor="middle" font-size="11.5" fill="#2F3628">Avans düşümü</text><text x="475" y="286" text-anchor="middle" font-size="10" fill="#5E6653">min(avans, hak ediş)</text>
+  <text x="605" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E2A17">Ödenecek</text><text x="605" y="286" text-anchor="middle" font-size="10" fill="#5E6653">hak ediş − düşülen</text>
+</svg>
+<figcaption>Şekil 2 · Değerden ödenecek tutara (TL). Yeşil sütunlar ara toplamlar, kiremit rengi parçalar düşülen tutarlardır.</figcaption>
+</figure>
+<div class="iki">
+<div class="kutu"><div class="baslik">Avans hak edişten büyükse</div><p>Açık avans 10.000,00 TL olsaydı düşülen avans hak ediş kadar olurdu (4.900,00 TL). Üreticiye 0,00 TL ödenir, kalan 5.100,00 TL avans sonraki teslimata devreder.</p></div>
+<div class="kutu uyari"><div class="baslik">Değişmeyen kural (INV-03)</div><p>Ödenecek tutar hiçbir zaman eksi olamaz. Düşülen avans en fazla hak ediş kadar olduğu için bu kural kendiliğinden korunur; testler rastgele işlem dizileriyle bunu sürekli dener.</p></div>
+</div>
+<h3>Depo ve satış hesabı</h3>
+<p>Kural tek satırdır: <b>stok = giren − satılan</b>. Her kalite sınıfı ayrı tutulur ve stok hiçbir zaman eksiye düşemez.</p>
+<table>
+<tr><th>Olan</th><th>Hesap</th><th>1. sınıf stoku</th></tr>
+<tr><td class="k">100,0 kg 1. sınıf ürün sınıflandırıldı</td><td>0 + 100,0</td><td>100,0 kg</td></tr>
+<tr><td class="k">40,0 kg satıldı, 500,00 TL/kg</td><td>40,0 × 500,00 = 20.000,00 TL</td><td>60,0 kg</td></tr>
+<tr><td class="k">60,1 kg daha satılmak istendi</td><td>60,1 &gt; 60,0 → reddedilir</td><td>60,0 kg (değişmez)</td></tr>
+</table>
+<p>Satış fiyatı günlük alım fiyatından ayrıdır; alıcıyla anlaşılan tutar elle girilir. Satış, üreticiye yapılan ödemeyi değiştirmez.</p>
+</section>
+
+<!-- 3 -->
+<section class="bolum">
+<h2><span class="no">3</span>Kurallar ve kaynakları</h2>
+<p class="ozet">Sistemin bütün davranışı birkaç kurala dayanır. Her kuralın belgede bir kimliği var; savunmada "nereden biliyorsun?" sorusunun cevabı bu kimliktir.</p>
+<table>
+<tr><th>Kural</th><th>Değer</th><th>Kaynak</th></tr>
+<tr><td class="k">Kesinti</td><td>Değerin %2’si, kuruşa yuvarlanır</td><td class="s">V-10, ADR-006</td></tr>
+<tr><td class="k">Hak ediş</td><td>Değer − kesinti</td><td class="s">V-12, S-06</td></tr>
+<tr><td class="k">Düşülen avans</td><td>Açık avans ile hak edişin küçüğü</td><td class="s">S-06</td></tr>
+<tr><td class="k">Ödenecek</td><td>Hak ediş − düşülen avans; asla eksi değil</td><td class="s">INV-03</td></tr>
+<tr><td class="k">Avans sınırı</td><td>Bir üreticinin açık avansı en fazla 50.000,00 TL</td><td class="s">V-11, AC-18</td></tr>
+<tr><td class="k">Yuvarlama</td><td>Kuruşa, yarım yukarı (0,005 → 0,01)</td><td class="s">ADR-006</td></tr>
+<tr><td class="k">Ağırlık</td><td>0,1 kg hassasiyet</td><td class="s">V-05</td></tr>
+<tr><td class="k">Gün</td><td>Türkiye saatiyle 00:00:00 – 23:59:59</td><td class="s">V-04</td></tr>
+<tr><td class="k">Fiyatın geçerli anı</td><td>Tartım anı (varsayım, müşteriye sorulacak)</td><td class="s">V-01, ADR-005</td></tr>
+<tr><td class="k">Stok</td><td>Giren − satılan; sınıf bazında, asla eksi değil</td><td class="s">V-20, INV-07, INV-12</td></tr>
+<tr><td class="k">Alıcı</td><td>Bir kez kaydedilir; büyük/küçük harf ve boşluk farkı yeni alıcı sayılmaz</td><td class="s">V-20, INV-13</td></tr>
+<tr><td class="k">Tek ödeme</td><td>Bir teslimat yalnızca bir kez ödenir</td><td class="s">INV-02, ADR-004</td></tr>
+</table>
+<h3>Kimlikler ne demek?</h3>
+<table>
+<tr><th>Önek</th><th>Anlamı</th><th>Dosya</th></tr>
+<tr><td class="k">V-xx</td><td>Çalışma varsayımı: müşteri cevap verene kadar geçerli saydığım karar</td><td class="s">docs/00</td></tr>
+<tr><td class="k">B-xx</td><td>Belirsizlik: problem tanımında iki anlama gelen yer (41 tane)</td><td class="s">docs/01</td></tr>
+<tr><td class="k">AC-xx</td><td>Kabul kriteri: Verilen–Olduğunda–O zaman biçiminde, test edilebilir (28 + satış için 6)</td><td class="s">docs/06</td></tr>
+<tr><td class="k">S-xx, INV-xx</td><td>Sözleşme (işlemin ön/son koşulu) ve değişmez (her işlemden sonra doğru kalan kural)</td><td class="s">docs/09</td></tr>
+<tr><td class="k">ADR-xxx</td><td>Mimari karar kaydı: bağlam, seçenekler, gerekçe, sonuçlar (9 tane)</td><td class="s">docs/adr</td></tr>
+</table>
+<div class="kutu"><div class="baslik">Kural kodda tek yerde</div><p>%2 kesinti yalnızca <code>merkez/hakedis.py</code> içinde (<code>KESINTI_ORANI</code>), 50.000 TL sınırı yalnızca <code>merkez/avans.py</code> içinde (<code>AVANS_SINIRI</code>) yazılıdır. Ekran ve makbuz bu değerleri çekirdekten okur. Oran değişirse kodda tek satır değişir.</p></div>
+</section>
+
+<!-- 4 -->
+<section class="bolum yatay">
+<h2><span class="no">4</span>Durum makineleri: projede neyin durumu var?</h2>
+<figure>
+<svg viewBox="90 144 1740 910" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-label="Projenin dört durum makinesi: teslimat, günlük fiyat, kullanıcı oturumu ve avans; fiyat girilince bekleyen teslimatlara bağlanır, ödeme aynı anda avansı düşer.">
+<defs><marker id="dm0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker><marker id="dm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B4532A"/></marker><marker id="dm2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4F7A1F"/></marker></defs>
+<rect x="96" y="150" width="1728" height="508" rx="18" fill="#FBFAF5" stroke="#C9D0B5" stroke-width="2"/>
+<rect x="96" y="690" width="372" height="316" rx="18" fill="#FBFAF5" stroke="#C9D0B5" stroke-width="2"/>
+<rect x="492" y="690" width="688" height="316" rx="18" fill="#FBFAF5" stroke="#C9D0B5" stroke-width="2"/>
+<rect x="1204" y="690" width="620" height="316" rx="18" fill="#FBFAF5" stroke="#C9D0B5" stroke-width="2"/>
+<rect x="430" y="236" width="400" height="316" rx="16" fill="#E8ECDC" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1010" y="236" width="400" height="316" rx="16" fill="#E8ECDC" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="470" y="290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="470" y="456" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1050" y="290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1050" y="456" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1590" y="452" width="200" height="74" rx="12" fill="#DDE6CC" stroke="#1E2A17" stroke-width="7"/>
+<rect x="1010" y="580" width="220" height="62" rx="12" fill="#DDE6CC" stroke="#1E2A17" stroke-width="7"/>
+<rect x="1500" y="236" width="290" height="150" rx="12" fill="#FBF1EC" stroke="#B4532A" stroke-width="2.5" stroke-dasharray="9 7"/>
+<rect x="180" y="760" width="150" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="180" y="904" width="150" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="680" y="760" width="180" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1000" y="760" width="150" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="680" y="904" width="180" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1000" y="904" width="150" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1300" y="772" width="130" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1590" y="772" width="200" height="62" rx="12" fill="#FFFFFF" stroke="#4F7A1F" stroke-width="3"/>
+<rect x="1590" y="914" width="200" height="66" rx="12" fill="#DDE6CC" stroke="#1E2A17" stroke-width="7"/>
+<circle cx="140" cy="406" r="11" fill="#1E2A17"/>
+<path d="M152,406 H200" fill="none" stroke="#1E2A17" stroke-width="3"/>
+<path d="M200,406 V323 H466" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M200,406 V489 H466" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M630,356 V452" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1210,356 V452" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M790,323 H1046" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M790,489 H1046" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M560,236 V206 H640 V232" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1220,236 V206 H1300 V232" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1370,489 H1586" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M760,552 V611 H1006" fill="none" stroke="#B4532A" stroke-width="3" marker-end="url(#dm1)"/>
+<circle cx="126" cy="791" r="11" fill="#1E2A17"/>
+<path d="M138,791 H176" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M255,822 V900" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M330,920 H362 V950 H334" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M426,690 V634 H500 V556" fill="none" stroke="#4F7A1F" stroke-width="3" stroke-dasharray="11 8" marker-end="url(#dm2)"/>
+<circle cx="560" cy="791" r="11" fill="#1E2A17"/>
+<path d="M572,791 H676" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M860,777 H996" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1000,806 H864" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M700,822 V900" fill="none" stroke="#B4532A" stroke-width="3" marker-end="url(#dm1)"/>
+<path d="M744,822 V822" fill="none" stroke="#1E2A17" stroke-width="3"/>
+<path d="M744,904 V826" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1075,822 V900" fill="none" stroke="#B4532A" stroke-width="3" marker-end="url(#dm1)"/>
+<path d="M1000,935 H886 V850 H840 V826" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<circle cx="1230" cy="803" r="11" fill="#1E2A17"/>
+<path d="M1242,803 H1296" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1430,803 H1586" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1365,834 V947 H1586" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1690,834 V910" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1650,772 V746 H1730 V768" fill="none" stroke="#1E2A17" stroke-width="3" marker-end="url(#dm0)"/>
+<path d="M1470,489 V686" fill="none" stroke="#4F7A1F" stroke-width="3" stroke-dasharray="11 8" marker-end="url(#dm2)"/>
+<text x="114" y="182" font-size="24" font-weight="700" fill="#4F7A1F" text-anchor="start">Teslimat (DM-1)</text>
+<text x="448" y="270" font-size="28" font-weight="700" fill="#1E2A17" text-anchor="start">Tartıldı</text>
+<text x="630.0" y="332.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Fiyat bekliyor</text>
+<text x="630.0" y="498.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Fiyatı sabit</text>
+<text x="1028" y="270" font-size="28" font-weight="700" fill="#1E2A17" text-anchor="start">Sınıflandırıldı</text>
+<text x="1210.0" y="332.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Değeri yok</text>
+<text x="1210.0" y="498.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Değeri belli</text>
+<text x="1690.0" y="498.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Ödendi</text>
+<text x="1120.0" y="620.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Reddedildi</text>
+<text x="176" y="392" font-size="21" font-weight="700" fill="#1E2A17" text-anchor="middle">tart</text>
+<text x="214" y="312" font-size="21" font-weight="600" fill="#1E2A17" text-anchor="start">[o gün fiyat yok]</text>
+<text x="214" y="516" font-size="21" font-weight="600" fill="#1E2A17" text-anchor="start">[fiyat var]</text>
+<text x="116" y="560" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">tart koşulu: üretici kayıtlı,</text>
+<text x="116" y="586" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">brüt daradan büyük</text>
+<text x="644" y="412" font-size="21" font-weight="600" fill="#1E2A17" text-anchor="start">fiyat bağla</text>
+<text x="1224" y="412" font-size="21" font-weight="600" fill="#1E2A17" text-anchor="start">fiyat bağla</text>
+<text x="920" y="311" font-size="21" font-weight="700" fill="#1E2A17" text-anchor="middle">sınıf ver</text>
+<text x="920" y="477" font-size="21" font-weight="700" fill="#1E2A17" text-anchor="middle">sınıf ver</text>
+<text x="656" y="214" font-size="21" font-weight="600" fill="#1E2A17" text-anchor="start">tartımı düzelt [gerekçe var]</text>
+<text x="1316" y="214" font-size="21" font-weight="600" fill="#1E2A17" text-anchor="start">tartımı düzelt [gerekçe var]</text>
+<text x="1500" y="477" font-size="21" font-weight="700" fill="#1E2A17" text-anchor="middle">öde</text>
+<text x="880" y="599" font-size="21" font-weight="700" fill="#B4532A" text-anchor="middle">ret ver</text>
+<text x="1518" y="268" font-size="21" font-weight="700" fill="#B4532A" text-anchor="start">? Karar bekleyen</text>
+<text x="1518" y="298" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">İptal ve itiraz tanımlı</text>
+<text x="1518" y="325" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">değil; müşteriye sorulacak.</text>
+<text x="1518" y="352" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">7 test bilerek atlanıyor.</text>
+<text x="114" y="722" font-size="24" font-weight="700" fill="#4F7A1F" text-anchor="start">Günlük fiyat (DM-4)</text>
+<text x="255.0" y="800.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Girilmedi</text>
+<text x="255.0" y="944.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Girildi</text>
+<text x="269" y="868" font-size="21" font-weight="700" fill="#1E2A17" text-anchor="start">fiyat gir</text>
+<text x="372" y="928" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">yeniden</text>
+<text x="372" y="952" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">gir</text>
+<text x="116" y="992" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">yeniden girmek yeni sürüm açar</text>
+<text x="116" y="640" font-size="20" font-weight="600" fill="#4F7A1F" text-anchor="start">girilince bekleyenlere bağlanır</text>
+<text x="510" y="722" font-size="24" font-weight="700" fill="#4F7A1F" text-anchor="start">Kullanıcı oturumu (DM-3)</text>
+<text x="770.0" y="800.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Kapalı</text>
+<text x="1075.0" y="800.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Açık</text>
+<text x="770.0" y="944.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Kilitli</text>
+<text x="1075.0" y="944.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Pasif</text>
+<text x="622" y="779" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="middle">hesap aç</text>
+<text x="930" y="767" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="middle">doğru şifre</text>
+<text x="930" y="832" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="middle">çıkış, 12 saat</text>
+<text x="688" y="868" font-size="20" font-weight="600" fill="#B4532A" text-anchor="end">5 hatalı giriş</text>
+<text x="754" y="868" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="start">5 dk</text>
+<text x="1064" y="868" font-size="20" font-weight="600" fill="#B4532A" text-anchor="end">yönetici kapatır</text>
+<text x="938" y="964" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="middle">açar</text>
+<text x="1222" y="722" font-size="24" font-weight="700" fill="#4F7A1F" text-anchor="start">Avans (DM-2)</text>
+<text x="1806" y="722" font-size="20" font-weight="400" fill="#4A5240" text-anchor="end">toplam en fazla 50.000 TL</text>
+<text x="1365.0" y="812.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Açık</text>
+<text x="1690.0" y="812.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Kısmen düştü</text>
+<text x="1690.0" y="956.0" font-size="24" font-weight="700" fill="#1E2A17" text-anchor="middle">Kapandı</text>
+<text x="1222" y="762" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="start">avans ver</text>
+<text x="1508" y="793" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="middle">bir kısmı</text>
+<text x="1476" y="937" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="middle">tamamı düşer</text>
+<text x="1678" y="880" font-size="20" font-weight="600" fill="#1E2A17" text-anchor="end">kalanı düşer</text>
+<text x="1484" y="612" font-size="20" font-weight="600" fill="#4F7A1F" text-anchor="start">ödeme aynı anda avansı düşer</text>
+<text x="96" y="1042" font-size="20" font-weight="400" fill="#4A5240" text-anchor="start">● başlangıç   ·   kalın çerçeve: son durum   ·   [ ]: koşul   ·   yeşil kesikli: bir makine diğerini tetikler   ·   üretici, alıcı, stok ve satışın durumu yok</text>
+</svg>
+<figcaption>Şekil 3 · Projenin dört durum makinesi ve aralarındaki bağlar. Fiyat girilince bekleyen teslimatlara bağlanır; ödeme, teslimatı Ödendi yaparken aynı işlemde avansı düşer.</figcaption>
+</figure>
+</section>
+<section class="bolum">
+<h3 style="margin-top:0">Çizim nasıl okunur?</h3>
+<p>“X durumundayken Y olursa Z’ye geçer” diye okunur. Örnek: teslimat <b>Tartıldı</b> durumundayken sınıf verilirse <b>Sınıflandırıldı</b> durumuna geçer. İçteki kutular alt durumdur ve tek soruyu cevaplar: fiyat belli mi?</p>
+<h3>DM-1 Teslimat: 4 durum × 7 olay = 28 hücre</h3>
+<table>
+<tr><th>Durum</th><th>sınıf ver</th><th>ret ver</th><th>fiyat bağla</th><th>düzelt</th><th>öde</th><th>iptal</th><th>itiraz</th></tr>
+<tr><td class="k">Tartıldı</td><td>Sınıflandırıldı</td><td>Reddedildi</td><td>aynı [fiyat yok]</td><td>aynı [gerekçe]</td><td>—</td><td><b style="color:#B4532A">?</b></td><td>—</td></tr>
+<tr><td class="k">Sınıflandırıldı</td><td>—</td><td>—</td><td>aynı [değer yok]</td><td>aynı [gerekçe]</td><td>Ödendi [değer var]</td><td><b style="color:#B4532A">?</b></td><td><b style="color:#B4532A">?</b></td></tr>
+<tr><td class="k">Reddedildi</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b style="color:#B4532A">?</b></td><td><b style="color:#B4532A">?</b></td></tr>
+<tr><td class="k">Ödendi</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td><b style="color:#B4532A">?</b></td><td><b style="color:#B4532A">?</b></td></tr>
+</table>
+<p><b>—</b> işlem reddedilir, hiçbir şey değişmez. <b style="color:#B4532A">?</b> müşteri kararı bekler; 7 hücrenin testi bilerek atlanır. Bu tablo kodda tek yerdedir (<code>merkez/teslimat.py</code>, <code>GECISLER</code>). Ekran hangi düğmeyi göstereceğini oraya sorar.</p>
+<h3>Diğer üç makine</h3>
+<table>
+<tr><th>Makine</th><th>Durumlar</th><th>Geçişler</th><th>Kodda</th></tr>
+<tr><td class="k">DM-2 Avans</td><td>Açık, Kısmen düştü, Kapandı</td><td>Yalnızca ödeme sırasında düşer. Kalan 0 olunca kapanır. Açık avans toplamı 50.000 TL’yi geçemez.</td><td><code>merkez/avans.py</code></td></tr>
+<tr><td class="k">DM-3 Oturum</td><td>Kapalı, Açık, Kilitli, Pasif</td><td>5 hatalı girişten sonra yeni giriş en çok 5 dakika kilitlenir. Çıkış, 12 saat ya da şifre değişikliği oturumu kapatır. Yönetici hesabı kapatırsa oturum hemen düşer.</td><td><code>otomasyon/ kullanicilar.py</code></td></tr>
+<tr><td class="k">DM-4 Günlük fiyat</td><td>Girilmedi, Girildi</td><td>Aynı gün yeniden girilirse yeni sürüm açılır, eskisi silinmez. Fiyatı sabitlenmiş teslimat değişmez.</td><td><code>merkez/fiyat.py</code></td></tr>
+</table>
+<h3>Hangi şeylerin makinesi yok, neden?</h3>
+<ul>
+<li><b>Üretici ve alıcı:</b> kaydedildikten sonra tek durumları vardır; silme ya da pasife alma tanımlı değildir.</li>
+<li><b>Ödeme:</b> tek adımda olur, yarım ödeme yoktur. Bu yüzden teslimatın son durumu olarak çizildi.</li>
+<li><b>Satış:</b> tek adımda kesinleşir. İptal ve iade tanımlı değildir.</li>
+<li><b>Stok:</b> durum değil miktardır. Sınıf verilince artar, satışla azalır, düzeltmede yeniden hesaplanır.</li>
+</ul>
+</section>
+
+<!-- 5 süreç -->
+<section class="bolum">
+<h2><span class="no">5</span>Süreç modeli: işi hangi sırayla yaptım?</h2>
+<p class="ozet">Spesifikasyon güdümlü, artımlı bir süreç izledim (Hafta 3, slayt 23). Çevik yöntemlerden kısa turları, spiral modelden önce en riskli işi yapma fikrini aldım. Şelale ya da Scrum uygulamadım.</p>
+<figure>
+<svg viewBox="0 0 680 135" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+<defs><marker id="os" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker></defs>
+<rect x="1" y="12" width="118" height="78" rx="9" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="12" y="38" font-size="13" font-weight="700" fill="#1E2A17">1 · Belirt</text><text x="12" y="59" font-size="10.5" fill="#2F3628">Kurallar, kabul</text><text x="12" y="75" font-size="10.5" fill="#2F3628">kriterleri</text><line x1="121" y1="51" x2="137" y2="51" stroke="#1E2A17" stroke-width="2" marker-end="url(#os)"/><rect x="141" y="12" width="118" height="78" rx="9" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="152" y="38" font-size="13" font-weight="700" fill="#1E2A17">2 · Test yaz</text><text x="152" y="59" font-size="10.5" fill="#2F3628">Koddan önce ve</text><text x="152" y="75" font-size="10.5" fill="#2F3628">koddan bağımsız</text><line x1="261" y1="51" x2="277" y2="51" stroke="#1E2A17" stroke-width="2" marker-end="url(#os)"/><rect x="281" y="12" width="118" height="78" rx="9" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="292" y="38" font-size="13" font-weight="700" fill="#1E2A17">3 · Üret</text><text x="292" y="59" font-size="10.5" fill="#2F3628">Agent, belgeden</text><text x="292" y="75" font-size="10.5" fill="#2F3628">kodu yazar</text><line x1="401" y1="51" x2="417" y2="51" stroke="#1E2A17" stroke-width="2" marker-end="url(#os)"/><rect x="421" y="12" width="118" height="78" rx="9" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="432" y="38" font-size="13" font-weight="700" fill="#1E2A17">4 · Doğrula</text><text x="432" y="59" font-size="10.5" fill="#2F3628">Davranış testlerle</text><text x="432" y="75" font-size="10.5" fill="#2F3628">kanıtlanır</text><line x1="541" y1="51" x2="557" y2="51" stroke="#1E2A17" stroke-width="2" marker-end="url(#os)"/><rect x="561" y="12" width="118" height="78" rx="9" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="572" y="38" font-size="13" font-weight="700" fill="#1E2A17">5 · Kaydet</text><text x="572" y="59" font-size="10.5" fill="#2F3628">Kararlar, bulgular</text><text x="572" y="75" font-size="10.5" fill="#2F3628">belgeye yazılır</text>
+<path d="M620,92 V114 H60 V95" fill="none" stroke="#4F7A1F" stroke-width="2" marker-end="url(#os)"/>
+<text x="340" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4F7A1F">her turdan sonra başa dön</text>
+</svg>
+<figcaption>Şekil 4 · Spesifikasyon güdümlü döngü. Test, koddan önce gelir; yoksa testler kuralı değil kodun varsayımını doğrular.</figcaption>
+</figure>
+<h3>Neden bu model? Hocanın üç sorusu</h3>
+<table>
+<tr><th style="width:27%">Soru (Hafta 3)</th><th>Bu projedeki cevap</th></tr>
+<tr><td class="k" style="white-space:normal">Belirsizliği ne zaman gideririz?</td><td>Tur tur. Problem tanımı eksikti; 41 belirsizlik yazıldı, cevabı olmayanlar varsayım olarak işaretlendi.</td></tr>
+<tr><td class="k" style="white-space:normal">Değişimi nasıl karşılarız?</td><td>Önce spesifikasyon, sonra test, sonra kod değişir. Eski testler başka bir şeyin bozulmadığını gösterir.</td></tr>
+<tr><td class="k" style="white-space:normal">Doğruluğu ne zaman kontrol ederiz?</td><td>Her turda. Para hesaplayan bir sistemde hata sona bırakılamaz.</td></tr>
+</table>
+<h3>Diğer modelleri neden seçmedim?</h3>
+<table>
+<tr><th>Model</th><th>Fikri</th><th>Neden değil</th></tr>
+<tr><td class="k">Şelale (sıralı)</td><td>Aşamalar sırayla, test en sonda</td><td>Yanlış anlaşılan bir para kuralı ancak sonda ortaya çıkardı</td></tr>
+<tr><td class="k">Scrum (çevik)</td><td>Sabit sprintler, ekip rolleri, toplantılar</td><td>Tek kişiyim. Çevik fikri aldım, Scrum’ın kurallarını uygulamadım</td></tr>
+<tr><td class="k">Saf spiral</td><td>Her turda risk analizi ve prototip</td><td>Bilinmeyen bir teknoloji yok; risk sırası yetti</td></tr>
+</table>
+<h3 class="bolum" style="margin-top:0">Yapılan turlar</h3>
+<table>
+<tr><th>Tur</th><th>Ne yapıldı</th><th>Ne öğrenildi</th></tr>
+<tr><td class="k">1 · Çekirdek</td><td>Kayıt, tartım, sınıf, avans, ödeme (7–8 Aralık)</td><td>Hata önceliği gibi spesifikasyon boşlukları bulundu ve dolduruldu</td></tr>
+<tr><td class="k">2 · Eşzamanlılık</td><td>27 yeni test (8 Aralık)</td><td>Bu hatalar her denemede görünmez, test tekrarlanmalı</td></tr>
+<tr><td class="k">3 · Mutasyon</td><td>100 bilinçli hata (8 Aralık)</td><td>“Hep tek avans” eksiği bulundu, testler güçlendi</td></tr>
+<tr><td class="k">4 · Hat</td><td>6 kapılı hat, GitHub Actions (8–13 Aralık)</td><td>Kontrol elle değil, her değişiklikte kendiliğinden</td></tr>
+<tr><td class="k">5 · Arayüz</td><td>İlk kantar ekranı, sonra otomasyon (13–21 Aralık)</td><td>İlk ekran amaca uymadı; atıldı, yerine rollü panel yapıldı</td></tr>
+<tr><td class="k">6 · Depo ve satış</td><td>Depo sayfası, satış, alıcı kaydı; 49 yeni birim testi (22 Aralık)</td><td>Panel denenince satışın eksik olduğu görüldü; ad her satışta yazılınca alıcılar bölünüyordu, alıcı kaydı eklendi</td></tr>
+</table>
+<div class="kutu uyari"><div class="baslik">Hoca “bu şelaleye benzemiyor mu?” derse</div><p>Bir yönüyle benziyor: ders takvimi gereği spesifikasyonun çoğu başta yazıldı. Farkı, turların kısa olması, her turun doğrulanması ve bulguların spesifikasyona geri dönmesi. Gerçek bir müşteriyle düzenli görüşme yapamadım; bu, sürecin zayıf yanı.</p></div>
+</section>
+
+<!-- 6 mimari -->
+<section class="bolum">
+<h2><span class="no">6</span>Mimari: hexagonal modüler monolit</h2>
+<p class="ozet">Sistem, içi hexagonal (altıgen) olan tek bir programdır: modüler monolit (ADR-001). İş kuralları ortadaki çekirdekte; veritabanı, HTTP ve saat gibi dış dünya kenarda, portlar üzerinden bağlanır.</p>
+<figure>
+<svg viewBox="0 0 680 354" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-label="Hexagonal mimari">
+<defs><marker id="hx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker></defs>
+<text x="0" y="14" font-size="10" font-weight="700" fill="#4F7A1F" text-anchor="start">İSTEK GÖNDERENLER</text><text x="540" y="14" font-size="10" font-weight="700" fill="#4F7A1F" text-anchor="start">KULLANILANLAR</text><rect x="1" y="28" width="138" height="66" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="12" y="49" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">HTTP API</text><text x="12" y="66" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">kenar/api.py</text><text x="12" y="80" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">kabul testleri buradan</text><rect x="1" y="116" width="138" height="66" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="12" y="137" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Otomasyon paneli</text><text x="12" y="154" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">otomasyon/</text><text x="12" y="168" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">giriş, roller, ekranlar</text><rect x="541" y="28" width="138" height="66" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="552" y="49" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">SQLite deposu</text><text x="552" y="66" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">kenar/sqlite_depo.py</text><text x="552" y="80" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">işlem + yazma kilidi</text><rect x="541" y="116" width="138" height="66" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="552" y="137" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Saat</text><text x="552" y="154" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">kenar/saat.py</text><text x="552" y="168" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">testte ayarlanabilir</text><rect x="178" y="28" width="324" height="300" rx="12" fill="#1E2A17"/><text x="194" y="54" font-size="13.5" font-weight="700" fill="#F5F3EA" text-anchor="start">Merkez: iş kuralları</text><text x="194" y="71" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">src/fistik/merkez · her işlem tek iş birimi</text><rect x="194" y="84" width="92" height="28" rx="6" fill="#2A3920"/><text x="204" y="102" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">üretici</text><rect x="294" y="84" width="92" height="28" rx="6" fill="#2A3920"/><text x="304" y="102" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">teslimat</text><rect x="394" y="84" width="92" height="28" rx="6" fill="#2A3920"/><text x="404" y="102" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">fiyat</text><rect x="194" y="120" width="92" height="28" rx="6" fill="#2A3920"/><text x="204" y="138" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">kalite</text><rect x="294" y="120" width="92" height="28" rx="6" fill="#2A3920"/><text x="304" y="138" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">hak ediş (%2)</text><rect x="394" y="120" width="92" height="28" rx="6" fill="#2A3920"/><text x="404" y="138" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">avans</text><rect x="194" y="156" width="92" height="28" rx="6" fill="#2A3920"/><text x="204" y="174" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">ödeme</text><rect x="294" y="156" width="92" height="28" rx="6" fill="#2A3920"/><text x="304" y="174" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">stok</text><rect x="394" y="156" width="92" height="28" rx="6" fill="#2A3920"/><text x="404" y="174" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">rapor</text><rect x="194" y="192" width="92" height="28" rx="6" fill="#2A3920"/><text x="204" y="210" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">takvim (gün)</text><rect x="294" y="192" width="92" height="28" rx="6" fill="#2A3920"/><text x="304" y="210" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">para</text><rect x="394" y="192" width="92" height="28" rx="6" fill="#2A3920"/><text x="404" y="210" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">hatalar</text><rect x="194" y="228" width="92" height="28" rx="6" fill="#4F7A1F"/><text x="204" y="246" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">satış</text><rect x="294" y="228" width="92" height="28" rx="6" fill="#4F7A1F"/><text x="304" y="246" font-size="11" font-weight="400" fill="#F5F3EA" text-anchor="start">alıcı</text><text x="396" y="238" font-size="8.5" font-weight="400" fill="#C9D6B4" text-anchor="start">yeşil: 22 Aralık’ta</text><text x="396" y="250" font-size="8.5" font-weight="400" fill="#C9D6B4" text-anchor="start">eklenen modüller</text><rect x="194" y="274" width="292" height="40" rx="6" fill="none" stroke="#A8C97A" stroke-dasharray="4 3"/><text x="206" y="291" font-size="10" font-weight="700" fill="#A8C97A" text-anchor="start">portlar.py</text><text x="206" y="306" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">çekirdeğin dışarıdan istediği şeylerin tanımı</text><path d="M141,61 H174" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#hx)"/><path d="M504,61 H537" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#hx)"/><path d="M141,149 H174" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#hx)"/><path d="M504,149 H537" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#hx)"/><text x="0" y="348" font-size="10" font-weight="400" fill="#5E6653" text-anchor="start">Oklar çağrının yönüdür. Kod bağımlılığı hep içe doğrudur: kenar merkezi bilir, merkez kenarı tanımaz; yalnızca portları bilir.</text>
+</svg>
+<figcaption>Şekil 5 · Hexagonal mimari. Merkezdeki her modül değişmesi muhtemel bir kararı saklar (Parnas’ın bilgi gizleme ilkesi). Belgede 14 modül var; yetki modülü (M-10) panelde, diğerleri merkezdedir.</figcaption>
+</figure>
+<h3>Neden bu mimari?</h3>
+<ul>
+<li><b>Neden mikro servis değil?</b> Tek kooperatif, tek kantar. Ödeme birden çok servise dağılsaydı “ya hep ya hiç” kuralını korumak çok zorlaşırdı.</li>
+<li><b>Neden klasik katmanlı değil?</b> İş kuralları veri katmanına bağımlı kalırdı; para kurallarını veritabanı olmadan test etmek zorlaşırdı.</li>
+<li><b>Neden çekirdek ayrı?</b> Para kuralları veritabanından ve ekrandan bağımsız test edilebilir. Veritabanı değişirse yalnızca kenardaki depo değişir.</li>
+<li><b>Kim denetliyor?</b> <code>tests/birim/test_mimari.py</code>: merkez fastapi, sqlite3 ya da sistem saati kullanırsa test kırmızı olur.</li>
+<li><b>Bilgi gizleme örnekleri:</b> kesinti oranı yalnızca <i>hak ediş</i> modülünde, “gün” tanımı yalnızca <i>takvim</i> modülünde. Kural değişince tek modül değişir.</li>
+<li><b>Mimari işe yaradı mı?</b> Evet, satış eklenirken görüldü: iki yeni modül (satış, alıcı) yazıldı, stok modülüne “eksiye düşemez” kuralı kondu. Ödeme, avans ve hak ediş kuralları değişmedi; 168 kabul testinin beklenen değerleri aynı kaldı.</li>
+<li><b>Rapor modülü (M-09):</b> listeleri ve raporları üretir ama kendi kuralı yoktur. Açık avansı avans modülüne, teslimatın durumunu teslimat modülüne sorar (docs/10).</li>
+</ul>
+<h3 class="bolum" style="margin-top:0">Dışarıdan içeriye: C4 çizimleri</h3>
+<p>C4 modeli sistemi yakınlaştırarak çizer: önce dış dünya, sonra çalışan programlar, sonra programın içindeki modüller. Üçüncü düzey, önceki sayfadaki hexagonal çizimdir. Dördüncü düzey (kod) çizilmez.</p>
+<figure>
+<svg viewBox="0 0 680 255" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-label="Kapsam diyagramı: üç kullanıcı, üretici, fıstık alıcısı, kantar cihazı ve banka">
+<defs><marker id="kp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker></defs>
+<rect x="1" y="8" width="142" height="54" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="12" y="29" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Kantar görevlisi</text><text x="12" y="46" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">tartar, sınıf verir</text><path d="M145,27 H267" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><path d="M270,45 H148" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><text x="207" y="22" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">tartım, kalite sınıfı</text><text x="207" y="58" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">net kg, teslimat no</text><rect x="1" y="100" width="142" height="54" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="12" y="121" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Muhasebe</text><text x="12" y="138" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">öder, avans verir, satar</text><path d="M145,119 H267" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><path d="M270,137 H148" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><text x="207" y="114" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">ödeme, avans, satış</text><text x="207" y="150" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">ödenecek tutar, stok</text><rect x="1" y="192" width="142" height="54" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="12" y="213" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Yönetici</text><text x="12" y="230" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">fiyat girer, izler</text><path d="M145,211 H267" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><path d="M270,229 H148" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><text x="207" y="206" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">günlük fiyatlar</text><text x="207" y="242" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">raporlar</text><rect x="271" y="2" width="138" height="250" rx="10" fill="#1E2A17"/><text x="340" y="118" font-size="13" font-weight="700" fill="#F5F3EA" text-anchor="middle">Fıstık Alım ve</text><text x="340" y="136" font-size="13" font-weight="700" fill="#F5F3EA" text-anchor="middle">Ödeme Sistemi</text><text x="340" y="156" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="middle">benim inşa ettiğim</text><rect x="541" y="2" width="138" height="54" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="552" y="23" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Üretici</text><text x="552" y="40" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">fıstık getirir, para alır</text><path d="M411,33 H537" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><text x="476" y="27" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">fiş ve makbuz</text><rect x="541" y="67" width="138" height="54" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="552" y="88" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Fıstık alıcısı</text><text x="552" y="105" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">depodan ürün alır</text><path d="M539,98 H414" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kp)"/><text x="476" y="92" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">sınıf, kg, fiyat</text><rect x="541" y="132" width="138" height="54" rx="8" fill="#F5F3EA" stroke="#8A9279" stroke-width="2" stroke-dasharray="5 4"/><text x="552" y="153" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Kantar cihazı</text><text x="552" y="170" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">dış sistem</text><path d="M539,163 H414" fill="none" stroke="#1E2A17" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#kp)"/><text x="476" y="157" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">ağırlık (elle girilir)</text><rect x="541" y="197" width="138" height="54" rx="8" fill="#F5F3EA" stroke="#8A9279" stroke-width="2" stroke-dasharray="5 4"/><text x="552" y="218" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Banka</text><text x="552" y="235" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">dış sistem</text><path d="M411,228 H537" fill="none" stroke="#1E2A17" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#kp)"/><text x="476" y="222" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">ödeme (kapsam dışı)</text>
+</svg>
+<figcaption>Şekil 6 · Kapsam diyagramı (C4 düzey 1, Hafta 5). Kesikli kutular sistemin dışındadır. Bir kutu unutulursa bir gereksinim unutulmuş demektir.</figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 680 222" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-label="C4 kapsayıcı diyagramı">
+<defs><marker id="kb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker><marker id="kbk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B4532A"/></marker></defs>
+<rect x="150" y="1" width="400" height="218" rx="12" fill="none" stroke="#4F7A1F" stroke-width="1.8" stroke-dasharray="7 5"/><text x="162" y="18" font-size="10" font-weight="700" fill="#4F7A1F" text-anchor="start">Fıstık Alım ve Ödeme Sistemi</text><rect x="1" y="42" width="112" height="58" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="11" y="62" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Kullanıcılar</text><text x="11" y="78" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">kantar, muhasebe,</text><text x="11" y="92" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">yönetici</text><rect x="1" y="142" width="112" height="58" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="11" y="162" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Kabul testleri</text><text x="11" y="178" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">168 kara kutu testi</text><text x="11" y="192" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">(pytest)</text><rect x="168" y="42" width="150" height="58" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="178" y="62" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Web arayüzü</text><text x="178" y="78" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">tarayıcıda çalışır</text><text x="178" y="92" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">HTML, CSS, JavaScript</text><rect x="368" y="42" width="166" height="58" rx="8" fill="#1E2A17" stroke="#1E2A17" stroke-width="2"/><text x="378" y="62" font-size="12" font-weight="700" fill="#F5F3EA" text-anchor="start">Otomasyon sunucusu</text><text x="378" y="78" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">Python + FastAPI</text><text x="378" y="92" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">giriş, roller, çekirdek</text><rect x="368" y="142" width="166" height="58" rx="8" fill="#1E2A17" stroke="#1E2A17" stroke-width="2"/><text x="378" y="162" font-size="12" font-weight="700" fill="#F5F3EA" text-anchor="start">Ürün API’si</text><text x="378" y="178" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">Python + FastAPI</text><text x="378" y="192" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">aynı çekirdek, HTTP/JSON</text><rect x="589" y="28" width="90" height="40" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="599" y="48" font-size="10.5" font-weight="700" fill="#1E2A17" text-anchor="start">otomasyon.db</text><text x="599" y="64" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">kullanıcı, günlük</text><rect x="589" y="110" width="90" height="58" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="599" y="130" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">fistik.db</text><text x="599" y="146" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">SQLite</text><text x="599" y="160" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">iş kayıtları</text><path d="M115,71 H164" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kb)"/><path d="M320,71 H364" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kb)"/><path d="M115,171 H364" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kb)"/><text x="240" y="163" font-size="9.5" font-weight="400" fill="#2F3628" text-anchor="middle">HTTP istekleri</text><path d="M536,52 H585" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kb)"/><path d="M536,84 H562 V126 H585" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kb)"/><path d="M536,171 H562 V152 H585" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#kb)"/>
+</svg>
+<figcaption>Şekil 7 · Kapsayıcı diyagramı (C4 düzey 2, Hafta 9): ayrı çalışan programlar ve veri dosyaları. İki sunucu da aynı çekirdeği kullanır; kurallar iki yerde yazılmaz. Testler kendi geçici veritabanında koşar.</figcaption>
+</figure>
+<div class="kutu"><div class="baslik">Kalite uzmanı nerede?</div><p>Belgelerdeki kapsam diyagramında (docs/04) kalite uzmanı ayrı bir kişidir. Otomasyonda bu işi kantar rolü yapar; bu yüzden burada tek kutuda gösterildi.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="bolum">
+<h2><span class="no">7</span>Kullandığımız teknolojiler</h2>
+<p class="ozet">Ürün Python ve FastAPI ile yazıldı, veriler SQLite’ta tutulur. Testlerde pytest, Hypothesis ve httpx kullanılır. Her değişiklikte GitHub Actions’ta doğrulama hattı koşar.</p>
+<table>
+<tr><th>Teknoloji</th><th>Sürüm</th><th>Görevi</th><th>Neden</th></tr>
+<tr><td class="k">Python</td><td class="s">3.11</td><td>Programlama dili</td><td>Okunur; para için <code>Decimal</code> standart kütüphanede (ADR-002)</td></tr>
+<tr><td class="k">FastAPI</td><td class="s">0.165.2</td><td>HTTP API ve otomasyon sunucusu</td><td>İstekleri doğrular, API belgesini (Swagger) kendisi üretir</td></tr>
+<tr><td class="k">Pydantic</td><td class="s">2.14.4</td><td>Gelen verinin şeması</td><td>FastAPI ile birlikte çalışır</td></tr>
+<tr><td class="k">Uvicorn</td><td class="s">0.56.0</td><td>Uygulama sunucusu</td><td>FastAPI’nin standart sunucusu</td></tr>
+<tr><td class="k">SQLite</td><td class="s">Python ile gelir</td><td>Veri saklama</td><td>Tek dosya, kurulum yok; işlem ve yazma kilidi (ADR-003)</td></tr>
+<tr><td class="k">pytest</td><td class="s">9.2.0</td><td>Test çalıştırıcı</td><td>Birim ve kabul testleri</td></tr>
+<tr><td class="k">Hypothesis</td><td class="s">6.170.32</td><td>Özellik tabanlı test</td><td>Rastgele işlem dizileriyle değişmezleri dener</td></tr>
+<tr><td class="k">httpx</td><td class="s">0.29.0</td><td>Kara kutu test sürücüsü</td><td>Testler sunucuya dışarıdan HTTP ile bağlanır</td></tr>
+<tr><td class="k">coverage</td><td class="s">7.18.0</td><td>Kapsam ölçümü</td><td>Hangi satırın çalıştığını gösterir</td></tr>
+<tr><td class="k">HTML, CSS, JavaScript</td><td class="s">—</td><td>Otomasyon arayüzü</td><td>Çatı (framework) yok, derleme ve ek kurulum gerekmez</td></tr>
+<tr><td class="k">GitHub Actions</td><td class="s">—</td><td>Sürekli doğrulama (CI)</td><td>Her push’ta 6 kapılı hat koşar</td></tr>
+</table>
+<div class="iki">
+<div class="kutu koyu"><p><b>Neden Python + FastAPI?</b> Projeyi tek başıma yaptım ve savunmada her satırı açıklayabilmem gerekiyor. En okunur dili seçtim. Java + Spring Boot’u da değerlendirdim; aynı iş için daha çok kod demekti (ADR-002). Bedeli: tip hataları çalışma anında çıkar. Bunu testlerle ve mutasyon analiziyle karşıladım.</p></div>
+<div class="kutu"><div class="baslik">Paketler gerçek mi? (Hafta 15)</div><p>Ürün yalnızca 3 paket kullanır: fastapi, uvicorn, pydantic. Testlerle birlikte 7 paketin hepsi denetlenip <code>scripts/dogrulanmis_paketler.txt</code> dosyasına yazıldı. Listede olmayan bir paket eklenirse hat kırmızı olur (uydurma “fastapii” adıyla denendi).</p></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="bolum">
+<h2><span class="no">8</span>Otomasyon ekranları</h2>
+<p class="ozet">Otomasyon, sistemi günlük işte kullanılır hâle getiren web panelidir. Giriş ve rollerle açılır; her rol yalnızca kendi işini yapabilir.</p>
+<figure>
+<img src="gorseller/ana.png" alt="Yönetici ana sayfası">
+<figcaption>Şekil 8 · Yönetici ana sayfası: bugün tartılan ve ödenen, bekleyen teslimatlar, son 14 günün grafikleri, günün fiyatları ve depodaki stok. Bu bölümdeki bütün kişiler ve sayılar örnek veridir.</figcaption>
+</figure>
+</section>
+
+<section class="bolum">
+<figure style="margin-top:0">
+<img src="gorseller/teslimat-detay.png" alt="Teslimat ayrıntı ekranı">
+<figcaption>Şekil 9 · Sınıflandırılmış bir teslimat. Yalnızca “düzelt” ve “öde” görünür; “sınıf ver” yoktur, çünkü durum makinesi buna izin vermez.</figcaption>
+</figure>
+<div class="iki" style="grid-template-columns: 0.9fr 1.1fr; align-items: start;">
+<figure style="margin-top:0">
+<img src="gorseller/makbuz-kirpik.png" alt="Ödeme makbuzu">
+<figcaption>Şekil 10 · Ödeme makbuzu: değer, %2 kesinti, hak ediş, avanstan düşülen ve ödenen tutar.</figcaption>
+</figure>
+<div>
+<h3 style="margin-top:0">Güvenlik ve kişisel veri (KVKK)</h3>
+<table>
+<tr><th>Konu</th><th>Nasıl korunuyor</th></tr>
+<tr><td class="k">Yetki</td><td>Sunucuda denetlenir. Yetkisiz işlem doğrudan çağrılırsa <code>403 YETKI_YOK</code> döner.</td></tr>
+<tr><td class="k">Şifre</td><td>PBKDF2-SHA256 ile, kullanıcıya özel tuzla özet olarak saklanır; düz metin tutulmaz.</td></tr>
+<tr><td class="k">Oturum</td><td>HttpOnly ve SameSite=Strict çerez; 12 saat sonra düşer. 5 hatalı girişte giriş en çok 5 dakika kilitlenir.</td></tr>
+<tr><td class="k">TC numarası</td><td>Panel listelerinde maskelidir (100******22); panelin adres çubuğuna ve işlem günlüğüne yazılmaz.</td></tr>
+<tr><td class="k">Veritabanı</td><td>Veritabanı dosyaları depoya girmez. Test verileri sentetiktir.</td></tr>
+<tr><td class="k">Erişim</td><td>Sunucu yalnızca bu bilgisayardan açılır (127.0.0.1).</td></tr>
+</table>
+<p>Bu korumaların bilinen açıkları da var; 11. bölümde yazıyor.</p>
+</div>
+</div>
+</section>
+
+<section class="bolum">
+<h3 style="margin-top:0">Depo: şu an ne var?</h3>
+<figure>
+<img src="gorseller/depo.png" alt="Depo sayfası">
+<figcaption>Şekil 11 · Depo sayfası: her sınıfta giren, satılan ve kalan ürün. Örnek: 1. sınıfta 6.473,0 − 1.875,5 = 4.597,5 kg. Sınıf bekleyen ürün ayrı gösterilir, stoka sayılmaz.</figcaption>
+</figure>
+<h3>Satış: kime, ne kadar, kaça?</h3>
+<div class="iki" style="grid-template-columns: 1.15fr 0.85fr; align-items: start;">
+<figure style="margin-top:0">
+<img src="gorseller/satis-pencere.png" alt="Satış penceresi">
+<figcaption>Şekil 12 · Satış penceresi. Tutar kaydetmeden önce görünür: 250,5 × 520,00 = 130.260,00 TL.</figcaption>
+</figure>
+<ol>
+<li>Alıcı listeden seçilir. Yoksa aynı pencerede “+ Yeni alıcı ekle” ile kaydedilir.</li>
+<li>Sınıf seçilir; yanında depodaki miktar yazar.</li>
+<li>Kg ve anlaşılan fiyat girilir.</li>
+<li>Kaydedilince stok aynı anda düşer. Stok yetmezse satış kaydedilmez.</li>
+</ol>
+</div>
+<div class="kutu uyari"><div class="baslik">Satışta neler yok?</div><p>İptal, iade, alıcıdan tahsilat ve fire kapsam dışıdır (B-46). Stok teslimat bazında tutulmadığı için satılan ürünün hangi üreticiden geldiği ve satış başına kâr bilinmez.</p></div>
+</section>
+
+<section class="bolum">
+<figure style="margin-top:0">
+<img src="gorseller/alici.png" alt="Alıcı ayrıntı sayfası">
+<figcaption>Şekil 13 · Alıcı ayrıntısı: bir alıcının bütün satışları ve toplam alışı. Aynı ad iki kez kaydedilemediği için toplam bölünmez.</figcaption>
+</figure>
+<figure>
+<img src="gorseller/raporlar.png" alt="Raporlar sayfası">
+<figcaption>Şekil 14 · Raporlar sayfası: seçilen dönemde alınan ürün, ödenen tutar, kesinti, avans ve depodan satış. Bu sayıları çekirdekteki rapor modülü üretir.</figcaption>
+</figure>
+</section>
+
+<!-- 8 -->
+<section class="bolum sik">
+<h2><span class="no">9</span>Önemli kararlar</h2>
+<p class="ozet">Dokuz karar, karar kaydı (ADR) olarak yazıldı. Savunmanın 3 dakikalık bölümünde en önemli ikisi anlatılır: ödemenin bölünmezliği (ADR-004) ve paranın kayan nokta olmaması (ADR-006).</p>
+<table>
+<tr><th>No</th><th>Karar</th><th>Durum</th></tr>
+<tr><td class="k">ADR-001</td><td>Mimari stil: içi hexagonal modüler monolit</td><td class="s">Kabul edildi</td></tr>
+<tr><td class="k">ADR-002</td><td>Dil ve çatı: Python + FastAPI</td><td class="s">Kabul edildi</td></tr>
+<tr><td class="k">ADR-003</td><td>Veri saklama: SQLite, depo portu arkasında</td><td class="s">Kabul edildi</td></tr>
+<tr><td class="k">ADR-004</td><td>Ödemenin bölünmezliği ve çift ödemenin önlenmesi</td><td class="s">Kabul edildi</td></tr>
+<tr><td class="k">ADR-005</td><td>Fiyatın geçerli olduğu an (tartım anı)</td><td class="s">Önerildi: müşteri kararı bekliyor</td></tr>
+<tr><td class="k">ADR-006</td><td>Para ve yuvarlama</td><td class="s">Kabul edildi</td></tr>
+<tr><td class="k">ADR-007</td><td>Stokun güncellenme yolu</td><td class="s">Kabul edildi</td></tr>
+<tr><td class="k">ADR-008</td><td>Gerçek sözleşme gelmeden taslak sözleşmeyle geliştirme</td><td class="s">Kabul edildi</td></tr>
+<tr><td class="k">ADR-009</td><td>Satış ve stok çıkışı: ayrı satış modülü, stokla aynı işlemde</td><td class="s">Kabul edildi (22 Aralık)</td></tr>
+</table>
+
+<h3>Karar 1 · Ödeme bölünmez (ADR-004)</h3>
+<div class="iki">
+<div class="kutu"><div class="baslik">Sorun</div><p>Bir ödeme dört şeyi birlikte değiştirir: ödeme kaydı, avans düşümü, teslimatın durumu, üreticinin açık avansı. Yarısı yazılıp yarısı yazılmazsa para kaybolur.</p></div>
+<div class="kutu"><div class="baslik">Karar</div><p>Tek veritabanı işlemi ve yazma kilidi; hata olursa hepsi geri alınır. İkinci savunma: veritabanında “bir teslimata tek ödeme” kısıtı. Aynı istek iki kez gelirse (ağ koptu) ilk cevap geri döner.</p></div>
+</div>
+<div class="kutu koyu"><p><b>Kanıt:</b> Kilidi bilerek kaldırdım. Eşzamanlılık testi bu hatayı 5 denemeden birinde yakaladı. Ders: eşzamanlılık testleri tekrar tekrar koşulmalıdır.</p></div>
+
+<h3>Karar 2 · Para asla kayan nokta değil (ADR-006)</h3>
+<div class="iki">
+<div class="kutu"><div class="baslik">Sorun</div><p>Bilgisayarda float ile 0,1 + 0,2 = 0,30000000000000004 olur. Para hesabında bu kuruş farkı demektir.</p></div>
+<div class="kutu"><div class="baslik">Karar</div><p>Hiçbir yerde float yok. Tutarlar <code>Decimal</code> tipindedir, kuruşa yarım yukarı yuvarlanır, arayüzde iki basamaklı metin olarak taşınır.</p></div>
+</div>
+<div class="kutu koyu"><p><b>Kanıt:</b> 10,1 kg × 300,45 TL = 3.034,545 → 3.034,55 TL. Float kullanan sürüm burada bir kuruş şaşar ve AC-22b testi onu yakalar. İlk yuvarlama testim bunu yakalayamıyordu; mutasyon analizi gösterince bu örneği ekledim.</p></div>
+</section>
+
+<!-- 9 -->
+<section class="bolum">
+<h2><span class="no">10</span>Doğrulama: çalıştığını nasıl biliyoruz?</h2>
+<p class="ozet">Testler koddan önce, belgelerden yazıldı. Çekirdeğin ilk sürümünü ayrı bir agent oturumu yazdı ve test dosyalarına dokunması yasaktı. Her değişiklikte altı kapılı bir hat koşar; biri kırmızıysa değişiklik bitmiş sayılmaz.</p>
+<div class="izgara">
+<div class="sayi"><div class="b">168</div><div class="a">kabul testi: 159 geçiyor, 9’u müşteri kararı beklediği için bilerek atlanıyor</div></div>
+<div class="sayi"><div class="b">111</div><div class="a">birim testi: para, durum makinesi, mimari, raporlama, satış, alıcı</div></div>
+<div class="sayi"><div class="b">%84,7</div><div class="a">mutasyon skoru: çekirdekte 100 bilinçli hatanın yakalanan payı (satıştan önceki ölçüm); eşdeğerler hariç %98,8</div></div>
+<div class="sayi"><div class="b">20 / 22</div><div class="a">satış, alıcı ve stok modüllerine konan bilinçli hatanın yakalananı (22 Aralık)</div></div>
+<div class="sayi"><div class="b">19</div><div class="a">test dosyası SHA-256 özetiyle kilitli</div></div>
+<div class="sayi"><div class="b">7</div><div class="a">doğrulanmış paket; listede olmayan paket hattı durdurur</div></div>
+</div>
+<figure>
+<svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-label="Doğrulama modeli">
+<defs><marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker><marker id="mok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B4532A"/></marker></defs>
+<text x="1" y="12" font-size="9.5" font-weight="700" fill="#4F7A1F" text-anchor="start">BELGE (ne istiyoruz?)</text><text x="250" y="12" font-size="9.5" font-weight="700" fill="#4F7A1F" text-anchor="start">TEST (nasıl sınıyoruz?)</text><text x="520" y="12" font-size="9.5" font-weight="700" fill="#4F7A1F" text-anchor="start">ÜRÜN</text><rect x="1" y="22" width="178" height="48" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="11" y="42" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">28 kabul kriteri</text><text x="11" y="58" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">Verilen, Olduğunda, O zaman</text><path d="M181,46 H246" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#mo)"/><text x="213" y="39" font-size="9" font-weight="400" fill="#2F3628" text-anchor="middle">türetilir</text><rect x="250" y="22" width="178" height="48" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="260" y="42" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Kabul testleri</text><text x="260" y="58" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">sınır değerleri, karar tablosu</text><path d="M430,46 H472 V106" fill="none" stroke="#1E2A17" stroke-width="1.8"/><rect x="1" y="82" width="178" height="48" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="11" y="102" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Durum makinesi (DM-1)</text><text x="11" y="118" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">4 durum × 7 olay = 28 hücre</text><path d="M181,106 H246" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#mo)"/><text x="213" y="99" font-size="9" font-weight="400" fill="#2F3628" text-anchor="middle">türetilir</text><rect x="250" y="82" width="178" height="48" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="260" y="102" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Geçiş testleri</text><text x="260" y="118" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">her hücreye bir test</text><path d="M430,106 H516" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#mo)"/><rect x="1" y="142" width="178" height="48" rx="8" fill="#F5F3EA" stroke="#4F7A1F" stroke-width="2"/><text x="11" y="162" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">11 değişmez kural</text><text x="11" y="178" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">ödenecek asla eksi olmaz</text><path d="M181,166 H246" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#mo)"/><text x="213" y="159" font-size="9" font-weight="400" fill="#2F3628" text-anchor="middle">türetilir</text><rect x="250" y="142" width="178" height="48" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="260" y="162" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Hypothesis</text><text x="260" y="178" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">rastgele işlem dizileri</text><path d="M430,166 H472 V106" fill="none" stroke="#1E2A17" stroke-width="1.8"/><rect x="520" y="58" width="159" height="96" rx="8" fill="#1E2A17" stroke="#1E2A17" stroke-width="2"/><text x="530" y="78" font-size="12" font-weight="700" fill="#F5F3EA" text-anchor="start">Ürün</text><text x="530" y="94" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">çekirdek + API</text><text x="530" y="108" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">testler koda bakmaz,</text><text x="530" y="122" font-size="9.5" font-weight="400" fill="#C9D6B4" text-anchor="start">dışarıdan HTTP ile sorar</text><rect x="250" y="208" width="178" height="48" rx="8" fill="#F5F3EA" stroke="#8A9279" stroke-width="2"/><text x="260" y="228" font-size="12" font-weight="700" fill="#1E2A17" text-anchor="start">Mutasyon analizi</text><text x="260" y="244" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">koda 100 bilinçli hata</text><path d="M430,232 H600 V158" fill="none" stroke="#1E2A17" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mo)"/><text x="515" y="226" font-size="9" font-weight="400" fill="#2F3628" text-anchor="middle">ürünün kopyasını bozar</text><path d="M339,206 V193" fill="none" stroke="#1E2A17" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mo)"/><text x="346" y="203" font-size="9" font-weight="400" fill="#2F3628" text-anchor="start">testler fark ediyor mu?</text>
+</svg>
+<figcaption>Şekil 15 · Doğrulama modeli: testler koddan değil belgelerden türetilir; mutasyon analizi de testlerin kendisini sınar.</figcaption>
+</figure>
+<h3 class="bolum" style="margin-top:0">Doğrulama hattı</h3>
+<p>Her değişiklikte aynı altı kapı sırayla koşar. En ucuz kontrol önce gelir; böylece basit bir hata saniyeler içinde görülür.</p>
+<figure>
+<svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-label="Doğrulama hattı">
+<defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1E2A17"/></marker><marker id="hak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B4532A"/></marker></defs>
+<rect x="1.0" y="4" width="72" height="62" rx="8" fill="#1E2A17" stroke="#1E2A17" stroke-width="2"/><text x="7.0" y="24" font-size="10.5" font-weight="700" fill="#F5F3EA" text-anchor="start">Değişiklik</text><text x="7.0" y="40" font-size="9" font-weight="400" fill="#C9D6B4" text-anchor="start">kod ya da</text><text x="7.0" y="54" font-size="9" font-weight="400" fill="#C9D6B4" text-anchor="start">belge</text><path d="M74.0,35 H86.0" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ha)"/><rect x="87.6" y="4" width="72" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="93.6" y="24" font-size="10.5" font-weight="700" fill="#1E2A17" text-anchor="start">1 Derleme</text><text x="93.6" y="40" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">kod açılıyor</text><text x="93.6" y="54" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">mu?</text><path d="M160.6,35 H172.6" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ha)"/><rect x="174.2" y="4" width="72" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="180.2" y="24" font-size="10.5" font-weight="700" fill="#1E2A17" text-anchor="start">2 Birim</text><text x="180.2" y="40" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">111 test,</text><text x="180.2" y="54" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">modül içi</text><path d="M247.2,35 H259.2" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ha)"/><rect x="260.8" y="4" width="72" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="266.8" y="24" font-size="10.5" font-weight="700" fill="#1E2A17" text-anchor="start">3 Kabul</text><text x="266.8" y="40" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">168 kara</text><text x="266.8" y="54" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">kutu testi</text><path d="M333.8,35 H345.8" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ha)"/><rect x="347.4" y="4" width="72" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="353.4" y="24" font-size="10.5" font-weight="700" fill="#1E2A17" text-anchor="start">4 Atlama</text><text x="353.4" y="40" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">atlanan</text><text x="353.4" y="54" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">en fazla 9</text><path d="M420.4,35 H432.4" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ha)"/><rect x="434.0" y="4" width="72" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="440.0" y="24" font-size="10.5" font-weight="700" fill="#1E2A17" text-anchor="start">5 Test dos.</text><text x="440.0" y="40" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">değiştiyse</text><text x="440.0" y="54" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">insan onayı</text><path d="M507.0,35 H519.0" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ha)"/><rect x="520.6" y="4" width="72" height="62" rx="8" fill="#F5F3EA" stroke="#B4532A" stroke-width="2"/><text x="526.6" y="24" font-size="10.5" font-weight="700" fill="#1E2A17" text-anchor="start">6 Paketler</text><text x="526.6" y="40" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">yalnızca</text><text x="526.6" y="54" font-size="9" font-weight="400" fill="#5E6653" text-anchor="start">doğrulanmış</text><path d="M593.6,35 H605.6" fill="none" stroke="#1E2A17" stroke-width="1.8" marker-end="url(#ha)"/><rect x="607.2" y="4" width="72" height="62" rx="8" fill="#1E2A17" stroke="#1E2A17" stroke-width="2"/><text x="613.2" y="24" font-size="10.5" font-weight="700" fill="#F5F3EA" text-anchor="start">Hat yeşil</text><text x="613.2" y="40" font-size="9" font-weight="400" fill="#C9D6B4" text-anchor="start">değişiklik</text><text x="613.2" y="54" font-size="9" font-weight="400" fill="#C9D6B4" text-anchor="start">tamam</text><path d="M88,72 V79 H593 V72" fill="none" stroke="#B4532A" stroke-width="1.6"/><path d="M340,79 V92 H37 V70" fill="none" stroke="#B4532A" stroke-width="1.8" marker-end="url(#hak)"/><text x="350" y="94" font-size="9.5" font-weight="700" fill="#B4532A" text-anchor="start">biri kırmızıysa: düzelt, baştan koş</text><text x="1" y="116" font-size="9.5" font-weight="400" fill="#5E6653" text-anchor="start">Her gece ayrıca mutasyon analizi koşar; sonucu rapor eder, hattı kırmızı yapmaz. Komut: python scripts/hat.py</text>
+</svg>
+<figcaption>Şekil 16 · Doğrulama hattı (Hafta 12, slayt 10). Kiremit çerçeveli kutular kalite kapısıdır.</figcaption>
+</figure>
+<p>Dersteki hatta kapılardan sonra hazırlık ortamı, kademeli canlı ve izleme halkaları da vardır. Bizim sistem canlıda çalışmadığı için hat altıncı kapıda biter.</p>
+<h3>Doğrulama ile geçerleme aynı şey değil</h3>
+<table>
+<tr><th></th><th>Doğrulama</th><th>Geçerleme</th></tr>
+<tr><td class="k">Soru</td><td>Ürünü doğru mu yapıyoruz?</td><td>Doğru ürünü mü yapıyoruz?</td></tr>
+<tr><td class="k">Kime bakılır</td><td>Spesifikasyona</td><td>Müşterinin gerçek ihtiyacına</td></tr>
+<tr><td class="k">Bizde</td><td>Otomatik: 6 kapılı hat, 168 kabul testi</td><td>Eksik: müşteri cevapları bekleniyor, bu yüzden 9 test atlanıyor</td></tr>
+</table>
+<h3>Satış nasıl sınanıyor?</h3>
+<p>HTTP API’de satış ucu olmadığı için kabul testleri satışa ulaşamaz. Satış ve alıcı kuralları (AC-28 … AC-33) çekirdeği doğrudan çağıran 46 birim testiyle sınanır. Örnek: stok 100 kg iken aynı anda gelen iki 60 kg’lık satıştan yalnızca biri kabul edilir. Bu yüzden yalnız kabul testleriyle ölçülen kod kapsamı %94’ten %80’e indi; eksilen kısmın çoğu satış, alıcı ve rapor kodudur.</p>
+<h3>Kapsam ile mutasyon arasındaki fark</h3>
+<p><b>Kapsam</b> “hangi satır çalıştı” der. <b>Mutasyon analizi</b> “o satır yanlış olsaydı testler fark eder miydi” diye sorar: koda bilerek küçük hatalar konur ve testlerin bunları yakalayıp yakalamadığına bakılır. Yaşayan 15 hatalı sürümün 13’ü eşdeğerdir, yani dışarıdan hiçbir fark yaratmaz. Bunları öldürmek için koda bakıp test yazmadım; o zaman test belgeden değil koddan türemiş olurdu (Goodhart yasası).</p>
+</section>
+
+<!-- 10 -->
+<section class="bolum">
+<h2><span class="no">11</span>Hatalar, dersler ve bilinen açıklar</h2>
+<p class="ozet">Geliştirme sırasında yakalanan 19 hatanın çoğu test paketimde ya da spesifikasyondaydı. 22 Aralık’ta kodu baştan sona tarayınca 50 mantık hatası daha listeledim; bunlar üründedir ve henüz düzeltilmedi.</p>
+<figure>
+<svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif">
+  <!-- ölçek: 8 hata = 360 px -->
+  <g font-size="12" fill="#1E2A17">
+    <text x="0" y="30">Test paketimizin eksikliği</text><rect x="200" y="12" width="360" height="26" rx="0" fill="#4F7A1F"/><text x="570" y="30" font-weight="700">8 · %42</text>
+    <text x="0" y="70">Spesifikasyon hatası</text><rect x="200" y="52" width="315" height="26" fill="#4F7A1F"/><text x="525" y="70" font-weight="700">7 · %37</text>
+    <text x="0" y="110">Agent davranışı</text><rect x="200" y="92" width="135" height="26" fill="#4F7A1F"/><text x="345" y="110" font-weight="700">3 · %16</text>
+    <text x="0" y="150">Sorulmamış soru</text><rect x="200" y="132" width="45" height="26" fill="#4F7A1F"/><text x="255" y="150" font-weight="700">1 · %5</text>
+    <text x="0" y="190">Ürün hatası</text><rect x="200" y="172" width="2" height="26" fill="#9AA38C"/><text x="212" y="190" font-weight="700">0 · %0</text>
+  </g>
+</svg>
+<figcaption>Şekil 17 · Geliştirmede yakalanan 19 hatanın beş sınıfa dağılımı (docs/19, hocanın şablonu).</figcaption>
+</figure>
+<h3>En çok şey öğreten hata: “hep tek avans”</h3>
+<p>Ödeme karar tablom sınırları dikkatle deniyordu: avans 0, 1.000, 4.899,99, 4.900, 4.900,01. Kapsam o satırlarda %100’dü. Ama her testte <b>tek</b> avans vardı. Mutasyon analizi, iki avansla kalan hak edişi azaltmak yerine artıran hatalı bir sürümün yakalanmadığını gösterdi: üreticiye eksi para ödenecekti.</p>
+<div class="kutu koyu"><p><b>Ders:</b> Kapsam hangi satırın çalıştığını söyler, sonucun doğru olup olmadığını söylemez. Sayılabilen her şeyi 0, 1 ve çok diye ayrı ayrı dene. Şimdi 3.000 + 3.000 avans ve 4.900 hak ediş testi bu hatayı yakalıyor.</p></div>
+<h3>Son bulgu: ders belgelerine dönerek bulunan hata (21 Aralık)</h3>
+<div class="kutu uyari"><div class="baslik">Ne oldu?</div>
+<p>Ders belgelerini yeniden taradım. Otomasyonun rapor kısmı veritabanı tablolarını doğrudan okuyup açık avans gibi kuralları kendi içinde yeniden hesaplıyordu. Bu, docs/10’da reddettiğim A-4 tasarımıydı; hoca da 7. haftada “raporlama yalnızca sorar” diyor. Ekran ayrıca durum makinesini kopyalamıştı ve sınıflandırılmış teslimatta yasak “sınıf ver” formunu gösteriyordu.</p>
+<p><b>Sınıfı:</b> agent davranışı. <b>Neden kaçtı:</b> mimari testi yalnızca çekirdeği denetliyordu, otomasyon klasörünü kapsamıyordu. <b>Düzeltme:</b> önce 11 yeni test yazdım, sonra raporlama modülünü çekirdeğe taşıdım. Eski ve yeni rapor aynı veride birebir aynı sayıları verdi.</p></div>
+<h3 class="bolum" style="margin-top:0">Bilinen açıklar: 50 mantık hatası (22 Aralık)</h3>
+<p>12’si ciddi, 23’ü orta, 15’i küçük. 34’ü yönetim panelinde. Tam liste <code>teslim/Hata-Listesi.pdf</code> dosyasındadır. Sunumda karşına çıkabilecek olanlar:</p>
+<table>
+<tr><th>No</th><th>Ne oluyor?</th><th>Gösterimde ne yap?</th></tr>
+<tr><td class="k">1</td><td>Avans kutusuna <code>5.000</code> yazılırsa 5,00 TL sayılıyor; fiyat ve ağırlık kutuları da böyle</td><td><b>Noktasız yaz:</b> 5000</td></tr>
+<tr><td class="k">3</td><td>Kesinti ve avans dökümü ödemeden önce değil, sonra görünüyor</td><td>Dökümü makbuzda göster</td></tr>
+<tr><td class="k">11, 12</td><td>Fişte ve makbuzda işlemi yapanın değil, belgeyi açanın adı yazıyor</td><td>Belgeyi işlemi yapan rolle aç</td></tr>
+<tr><td class="k">20</td><td>“ibrahim” yazınca “İbrahim” bulunmuyor</td><td>Adı büyük İ ile ara</td></tr>
+<tr><td class="k">34</td><td>Muhasebe, arama kutusuyla maskeli TC’nin tamamını bulabiliyor</td><td>Sorulursa açıkça söyle</td></tr>
+<tr><td class="k">48</td><td>Test dosyası kapısı, sonradan eklenen dosyayı fark etmiyor</td><td>Sorulursa açıkça söyle</td></tr>
+</table>
+<div class="kutu uyari"><div class="baslik">Testler yeşilken bu hatalar nasıl kaldı?</div><p>Kabul testleri ürünün HTTP API’sini, birim testleri çekirdeği sınar. Panelin otomatik testi yoktur; hatanın çoğu da oradadır. Sistemin en zayıf yeri burasıdır. Sıradaki iş önce ciddi hataları düzeltmek, sonra panele test yazmaktır.</p></div>
+</section>
+
+<!-- 11 -->
+<section class="bolum">
+<h2><span class="no">12</span>Savunma hazırlığı</h2>
+<p class="ozet">Savunma yaklaşık 10 dakikadır: 3 dakika sunum, 4 dakika bireysel sorular, 3 dakika canlı değişiklik. Ölçülen üç şey: sistemi gerçek dünyayla eşleştirmek, kararların gerekçesini açıklamak, yeni bir kurala yapıya uygun cevap vermek.</p>
+<h3>Olası sorular ve kısa cevaplar</h3>
+<table>
+<tr><th style="width:36%">Soru</th><th>Kısa cevap</th></tr>
+<tr><td class="k" style="white-space:normal">En önemli belirsizlik neydi?</td><td>Fiyatın hangi anda geçerli olduğu. Tartım anını varsaydım (V-01), çünkü üretici fiyatı kantarda görüyor. ADR-005 bu yüzden hâlâ “Önerildi”.</td></tr>
+<tr><td class="k" style="white-space:normal">Bir değişmez söyle, nasıl test ettin?</td><td>INV-03: ödenecek asla eksi olmaz. Hypothesis rastgele işlem dizileri üretir, her adımdan sonra denetler.</td></tr>
+<tr><td class="k" style="white-space:normal">Testlerin yanlış bir sistemi yakalar mı?</td><td>Çekirdekte ölçtüm: 100 hatalı sürümün %84,7’si yakalandı; satış, alıcı ve stokta 22’nin 20’si. Panelin testi yok, oradaki hatayı yakalamaz.</td></tr>
+<tr><td class="k" style="white-space:normal">Test bağımsızlığını nasıl korudun?</td><td>Testler koddan önce yazıldı; agent test dosyalarına dokunamadı, SHA-256 özetleri hatta denetleniyor.</td></tr>
+<tr><td class="k" style="white-space:normal">Hangi süreç modelini kullandın?</td><td>Spesifikasyon güdümlü, artımlı döngü. Kısa turlar çevikten, önce risk fikri spiralden. Şelalede test sonda kalırdı, Scrum ekip ister.</td></tr>
+<tr><td class="k" style="white-space:normal">Neden mikro servis değil?</td><td>Tek kooperatif, tek kantar. Dağıtık yapıda ödemenin “ya hep ya hiç” kuralı çok zorlaşırdı (ADR-001).</td></tr>
+<tr><td class="k" style="white-space:normal">Kodu sen mi yazdın?</td><td>Ürün kodunu, benim spesifikasyonum ve testlerimle bir agent yazdı. Para kurallarını satır satır inceledim ve her parçayı açıklayabilirim.</td></tr>
+<tr><td class="k" style="white-space:normal">9 test neden atlanıyor?</td><td>Hepsi müşteri kararı bekleyen hücreler. Hat, atlanan sayı 9’u geçerse kırmızı olur.</td></tr>
+<tr><td class="k" style="white-space:normal">Kişisel veri?</td><td>Panelde TC maskeli, veritabanı depoya girmez, test verisi sentetik. Bilinen açık: muhasebe, aramayla maskeli TC’yi bulabiliyor.</td></tr>
+<tr><td class="k" style="white-space:normal">Aynı anda iki satış gelirse?</td><td>Yazan işlemler sıraya girer. İkincisi güncel stoku görür; yetmiyorsa <code>STOK_YETERSIZ</code> ile reddedilir (INV-12).</td></tr>
+<tr><td class="k" style="white-space:normal">Satış neden API’de yok?</td><td>API sözleşmesi ve kabul testleri alım ve ödeme içindi. Satış sonradan, yalnızca panel için eklendi (ADR-009).</td></tr>
+<tr><td class="k" style="white-space:normal">Projende hata var mı?</td><td>Evet, 50 tanesini listeledim, 12’si ciddi. En zayıf yer panel, çünkü otomatik testi yok.</td></tr>
+</table>
+<h3 class="bolum" style="margin-top:0">Canlı değişiklik: altı adımlı cevap</h3>
+<ol>
+<li><b>Belirsizlik:</b> cümlede iki anlama gelen kelime hangisi?</li>
+<li><b>Spesifikasyon:</b> hangi varsayım, kabul kriteri, değişmez ya da durum hücresi etkilenir?</li>
+<li><b>Modül:</b> kural hangi modülde gizli, kaç modül değişir?</li>
+<li><b>Sözleşme:</b> yeni bir alan ya da hata kodu gerekir mi, eski istemci bozulur mu?</li>
+<li><b>Testler:</b> önce yeni testler yazılır ve kırmızı görülür.</li>
+<li><b>Sıra:</b> spesifikasyon → test → kod → bütün eski testler hâlâ geçiyor mu?</li>
+</ol>
+<div class="iki">
+<div class="kutu"><div class="baslik">“Aynı üretici aynı gün en fazla iki teslimat”</div><p>Belirsizlik: reddedilen teslimat sayılır mı? Modül: yalnızca teslimat; gün tanımı zaten takvimde. Yeni hata kodu 409. Sınır testleri: 2. kabul, 3. red; 23:59:59 ve ertesi gün 00:00:00.</p></div>
+<div class="kutu"><div class="baslik">“Avans, teslimat değerinin %40’ını geçemez”</div><p>Belirsizlik: hangi teslimatların değeri? İki modül: avans ve teslimat. V-11 ve INV-04 değişir. Sınır testleri: tam %40 kabul, %40 + 1 kuruş red.</p></div>
+</div>
+</section>
+
+<!-- 12-13 -->
+<section class="bolum">
+<h2><span class="no">13</span>Canlı gösterim adımları</h2>
+<p class="ozet">Otomasyon örnek veriyle hemen açılır. Gösterim sırası, fıstığın yolculuğunu tartımdan satışa kadar ekranda izler.</p>
+<ol>
+<li>Proje klasöründe <code>Otomasyon-Tanitim.bat</code> dosyasına çift tıkla. Tarayıcı kendiliğinden açılır. Kullanıcı adları ve şifreler <code>otomasyon/README.md</code> dosyasındadır.</li>
+<li><b>Yönetici</b> olarak gir: ana sayfadaki günün özetini ve grafikleri göster.</li>
+<li><b>Kantar</b> olarak gir: yeni tartım yap (örneğin 48,7 kg brüt, 1,2 kg dara). Net ağırlığı ve dondurulan fiyatı göster.</li>
+<li>Teslimata kalite sınıfı ver. Değerin hesaplandığını, “sınıf ver” formunun artık kaybolduğunu göster.</li>
+<li><b>Muhasebe</b> olarak gir: ödemeyi yap, kesintiyi ve avans düşümünü göster, makbuzu aç.</li>
+<li>Aynı teslimatı yeniden ödemeye çalış: sistemin reddettiğini göster (bir teslimata tek ödeme).</li>
+<li><b>Depo</b> sayfasını aç: yeni ürünün sınıfının stokuna eklendiğini göster.</li>
+<li><b>Satış yap</b> de, “+ Yeni alıcı ekle” ile bir alıcı kaydet, örneğin 20 kg sat. Stokun düştüğünü göster.</li>
+<li>Depodakinden fazla kg girip sistemin satışı reddettiğini göster.</li>
+<li>Raporlar sayfasında dönemin toplamlarını ve depodan satışı göster.</li>
+</ol>
+<div class="kutu"><div class="baslik">Testleri canlı göstermek istersen</div><p>Proje klasöründe komut satırında <code>.venv\Scripts\python.exe scripts\hat.py</code> çalıştır. Yaklaşık bir buçuk dakikada altı kapının sonucu ve “HAT YEŞİL” yazısı çıkar.</p></div>
+
+<h2 class="bolum"><span class="no">14</span>Kavram sözlüğü</h2>
+<table>
+<tr><th style="width:30%">Kavram</th><th>Tek cümle</th></tr>
+<tr><td class="k">Süreç modeli</td><td>İşin hangi sırayla yapılacağı (şelale, spiral, çevik). Mimari ise programın nasıl kurulduğudur; ikisi farklı sorulardır.</td></tr>
+<tr><td class="k">Hexagonal mimari</td><td>İş kuralları merkezde; veritabanı, HTTP, saat gibi dış dünya kenarda, portlar üzerinden bağlanır.</td></tr>
+<tr><td class="k">Bilgi gizleme (Parnas)</td><td>Her modül değişmesi muhtemel bir kararı saklar; karar değişince yalnızca o modül değişir.</td></tr>
+<tr><td class="k">Durum makinesi</td><td>Hangi durumda hangi işleme izin verildiğinin tablosu.</td></tr>
+<tr><td class="k">Hak ediş / avans / stok</td><td>Hak ediş: değerden kesinti düşülünce kalan. Avans: önceden verilen borç. Stok: depoya giren eksi satılan.</td></tr>
+<tr><td class="k">Değişmez (invariant)</td><td>Her işlemden sonra doğru kalması gereken kural (ödenecek ≥ 0 gibi).</td></tr>
+<tr><td class="k">Kabul kriteri</td><td>Verilen–Olduğunda–O zaman biçiminde, sınır değerli, test edilebilir gereksinim.</td></tr>
+<tr><td class="k">Kara kutu testi</td><td>Sistemi kodunu bilmeden, yalnızca arayüzünden sınamak.</td></tr>
+<tr><td class="k">Doğrulama / geçerleme</td><td>Doğrulama: ürünü doğru mu yapıyoruz? Geçerleme: doğru ürünü mü yapıyoruz?</td></tr>
+<tr><td class="k">Mutasyon testi</td><td>Koda bilerek küçük hatalar koyup testlerin bunları yakalayıp yakalamadığını ölçmek.</td></tr>
+<tr><td class="k">İdempotens</td><td>Aynı isteğin iki kez gelmesinin bir kez gelmesiyle aynı sonucu vermesi.</td></tr>
+<tr><td class="k">Goodhart yasası</td><td>Bir ölçü hedef hâline gelince iyi bir ölçü olmaktan çıkar.</td></tr>
+<tr><td class="k">Hyrum yasası</td><td>Dışarıdan gözlenen her davranışa birileri güvenir; o yüzden sözleşmeye yazılmalı.</td></tr>
+<tr><td class="k">Sprint / Spring</td><td>Sprint, Scrum’daki sabit süreli çalışma turudur. Spring ise bir Java çatısıdır, süreç modeli değildir.</td></tr>
+<tr><td class="k">Slopsquatting</td><td>Yapay zekânın uydurduğu paket adını bir saldırganın gerçekten yayımlaması riski.</td></tr>
+</table>
+</section>
+
+</body>
+</html>
